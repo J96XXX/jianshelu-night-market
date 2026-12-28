@@ -155,9 +155,13 @@ body.fishing #fishNotice:not(:empty){display:block;position:fixed;left:50%;trans
 @media(max-width:520px){#fishLedger{flex-wrap:wrap}#fishLedger details[open]{min-width:100%}}
 #panel #fishSale{color:#ffe2ac;padding:6px 8px}
 #panel #fishSale:disabled{color:#89989a;background:transparent}
-#travel{display:flex;gap:8px}
+#travel{display:flex;gap:8px;flex-wrap:wrap}
+#panel #toHome{background:#f9cb79;color:#142e33;font-weight:bold}
+#panel #toHome:hover{background:#ffe6a1}
+.homeTip{display:block;margin:9px 0;color:#ddceb4;line-height:1.6}
+#sleepShade{position:fixed;inset:0;background:#000;z-index:9999;pointer-events:none}
+.sleeping #hud,.sleeping #touch{visibility:hidden}
 #travel button{flex:1;white-space:nowrap}
-#travel button{flex:1}
 #panel #fishTrip{color:#ffeac4;background:#654326;border:1px solid #ffca79;font-weight:700}
 #panel #fishTrip:hover{background:#896239}
 body.fishing #hud,body.fishing #touch,body.fishing #edges,body.fishing #caption,#fishControls{display:none}
@@ -292,7 +296,8 @@ body.fishing #toast{display:none}
 <div class="row">拾取掉落金币<b id="coins"></b></div>
 <button id="resume">继续漫游　M</button>
 </section>
-<section><div id="travel"><button id="portDrive">港口导航　P</button><button id="fishTrip">临水海钓　Y</button></div>
+<section><div id="travel"><button id="toHome">回家导航</button><button id="portDrive">港口导航　P</button><button id="fishTrip">临水海钓　Y</button></div>
+<small class="homeTip">五号仓 · 归潮小筑　进门按 E 开关灯，右后方卧室可睡到次日清晨并保存出生点。</small>
 <div id="fishLedger"><details><summary id="fishBook">海钓图鉴</summary><div id="species"></div></details><button id="fishSale">鱼篓为空</button></div>
 <button id="wishRoute" hidden></button>
 <details id="gameRoutes"><summary id="playSummary">夜市小游戏</summary>
@@ -340,5 +345,6 @@ body.fishing #toast{display:none}
 <script type="application/json" id="voices"></script>
 <!-- MakeHuman CC0 hm08, shape targets, eyes, skin, hair and brows https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html -->
 <!-- CC0/MIT assets: Quaternius Universal Animation Library Standard https://quaternius.com/packs/universalanimationlibrary.html, Poly Haven Modern Evening Street https://polyhaven.com/a/modern_evening_street, Kenney Blaster Kit https://kenney.nl/assets/blaster-kit, Kenney Car Kit https://kenney.nl/assets/car-kit, and Mugen87/yuka (MIT) https://github.com/Mugen87/yuka -->
+<div id="sleepShade" hidden></div>
 <script src="loader.js"></script>
 </body></html>
