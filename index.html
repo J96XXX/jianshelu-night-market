@@ -103,6 +103,20 @@ h2{font-size:14px;color:var(--gold);margin:17px 0 9px;letter-spacing:2px}
 #life{height:5px;transition:width .22s}
 #caption{position:fixed;left:50%;transform:translateX(-50%);bottom:26%;max-width:78vw;width:max-content;background:#080a10dd;border-radius:6px;padding:9px 17px;font-size:clamp(15px,1.35vw,21px);font-weight:600;pointer-events:none;text-shadow:var(--shadow)}
 #speaker{color:var(--gold);margin-right:14px}
+#speech{position:fixed;transform:translate(-50%,-100%);width:max-content;max-width:min(76vw,288px);padding:9px 13px;border:1px solid #ffc66f79;background:#161923f2;border-radius:14px 14px 14px 4px;box-shadow:0 5px 18px #08091666;font-size:14px;line-height:1.5;text-align:left;z-index:1}
+#speech:after{content:'';position:absolute;left:var(--tip);top:100%;border:7px solid transparent;border-top:10px solid #161923f2}
+#speech.radio:after{display:none}
+#speechName{color:var(--gold);font-weight:bold;font-size:12px}
+#rapport{color:#ffad92;font-size:12px;float:right;margin-left:12px}
+#words{clear:both}
+#responses{margin-top:6px;display:flex;gap:6px}
+#responses[hidden]{display:none}
+#responses button{font-size:13px;font-weight:700;padding:5px 11px;background:#fcda96;color:#282333;border-radius:7px;flex:1;white-space:nowrap}
+#responses button+button{background:#63373a;color:#ffd1be}
+#responses button:active{filter:brightness(1.35)}
+#reply{color:#a6eee0;font-size:13px}
+@media(pointer:coarse){#responses button{pointer-events:auto;min-height:40px}}
+@media(max-height:500px){#speech{font-size:12px;padding:5px 9px;line-height:1.3}}
 #sheet{position:fixed;inset:0;z-index:5;background:linear-gradient(90deg,#080c1715 20%,#040611b3);display:flex;align-items:center;justify-content:flex-end;padding:0 5vw}
 #card{box-sizing:border-box;width:min(426px,90vw);max-height:92vh;background:#111420f7;padding:24px;border-radius:15px;border:1px solid #fcd38852;box-shadow:0 22px 90px #0008;display:flex;flex-direction:column}
 .topline,.topline button,#options button{display:flex;align-items:center}
@@ -209,6 +223,10 @@ body.fishing #toast{display:none}
 <div id="radar"><canvas width="440" height="440" id="map"></canvas><div id="district"></div></div>
 <div id="prompt" hidden></div><div id="reticle" hidden></div>
 <div id="guide"></div>
+<div id="speech" hidden><span id="rapport"></span><span id="speechName"></span>
+ <div id="words" aria-live="polite"></div><div id="reply"></div>
+ <div id="responses" hidden><button data-key="KeyQ">Q 道歉</button><button id="pushBack" data-key="KeyT">T 推搡</button></div>
+</div>
 <div id="stats"><div id="buffs"></div><div id="weapon"></div><div id="counter"></div><div id="money"></div><div id="hp"></div><div id="track"><div id="life"></div></div></div>
 </div>
 <div id="caption" hidden><b id="speaker"></b><span id="sentence"></span></div>
