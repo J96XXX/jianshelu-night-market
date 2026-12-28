@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
-<title>丰城 · 建设路夜市 | 究极第3阶段 · 坡屋设计版</title>
+<title>丰城 · 建设路夜市 | 究极第4阶段 · 钓鱼版</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
 :root{color-scheme:dark;--gold:#ffd37c;--ink:#0e2230ed;--sea:#79ded0;--paper:#fff1d5;--shadow:0 2px 5px #080815dd,0 0 15px #09061399}
@@ -150,7 +150,9 @@ body.fishing #fishNotice:not(:empty){display:block;position:fixed;left:50%;trans
 #fishLedger details{flex:1}
 #fishLedger summary{cursor:pointer;color:#a9efd8;padding:10px 0}
 #species{line-height:1.8;color:#76909c}
-#species .known{color:#ffdfad}
+#species .known{color:#ffdfad;margin-bottom:4px}
+#species small{display:block;color:#aedbcf;font-size:12px}
+@media(max-width:520px){#fishLedger{flex-wrap:wrap}#fishLedger details[open]{min-width:100%}}
 #panel #fishSale{color:#ffe2ac;padding:6px 8px}
 #panel #fishSale:disabled{color:#89989a;background:transparent}
 #travel{display:flex;gap:8px}
@@ -160,11 +162,12 @@ body.fishing #fishNotice:not(:empty){display:block;position:fixed;left:50%;trans
 #panel #fishTrip:hover{background:#896239}
 body.fishing #hud,body.fishing #touch,body.fishing #edges,body.fishing #caption,#fishControls{display:none}
 #fishControls button{position:fixed;z-index:44;touch-action:none;background:#102530dd;border:1px solid #dfbd78;color:#ffe9bd;border-radius:60px;font-size:15px;font-weight:bold;padding:12px;user-select:none}
-#fishControls [data-key=KeyQ]{top:3%;right:3%}
+#fishControls [data-key=KeyQ]{top:max(3%,env(safe-area-inset-top));right:max(3%,env(safe-area-inset-right))}
+#fishControls button{min-height:44px;min-width:48px}
 #fishControls #sellTouch{top:3%;left:3%}
-#fishControls #reelTouch{right:4%;bottom:40%;background:#ffe29d;color:#182633;width:74px;height:74px}
+#fishControls #reelTouch{right:max(4%,env(safe-area-inset-right));bottom:40%;background:#ffe29d;color:#182633;width:74px;height:74px}
 #fishControls #reelTouch:active{background:#75f3ce;transform:scale(.94)}
-@media(pointer:coarse),(max-width:640px){body.fishing #fishControls{display:block}}
+@media(pointer:coarse),(any-pointer:coarse),(max-width:640px){body.fishing #fishControls{display:block}}
 body.fishing #toast{display:none}
 /* Let the notice rows grow with their text. Keep the sight independent of the HUD grid. */
 @media(pointer:coarse),(max-width:919px),(max-height:560px){
@@ -308,8 +311,8 @@ body.fishing #toast{display:none}
 </section>
 </div></div>
 <div id="fishNotice"></div><div id="fishControls">
- <button data-key="KeyQ">收竿</button><button id="sellTouch" data-key="KeyB">卖鱼</button>
- <button id="reelTouch" data-key="KeyE">提竿</button>
+ <button id="exitFishing" data-key="KeyQ">退出</button><button id="sellTouch" data-key="KeyB">出售</button>
+ <button id="reelTouch" data-key="KeyE">蓄力</button>
 </div>
 <div id="touch"><div id="pad"><div id="stick"></div></div>
 <button data-key="KeyM" style="left:3%;top:22%">菜单</button>
