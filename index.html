@@ -137,6 +137,8 @@ h2{font-size:14px;color:var(--gold);margin:17px 0 9px;letter-spacing:2px}
 #track{width:120px;background:#0d1522ca;border:1px solid #fffa;border-radius:4px;overflow:hidden;margin-left:auto}
 #life{height:5px;transition:width .22s}
 #caption{position:fixed;left:50%;transform:translateX(-50%);bottom:26%;max-width:78vw;width:max-content;background:#080a10dd;border-radius:6px;padding:9px 17px;font-size:clamp(15px,1.35vw,21px);font-weight:600;pointer-events:none;text-shadow:var(--shadow)}
+body.interacting #caption{z-index:6;left:clamp(140px,24vw,420px);bottom:22%;max-width:min(38vw,340px);pointer-events:none;border:1px solid #ffc66f79;border-radius:13px 13px 13px 4px}
+@media(max-width:760px){body.interacting #caption{left:50%;max-width:90vw;bottom:auto;top:4px;padding:4px 10px;font-size:12px}}
 #speaker{color:var(--gold);margin-right:14px}
 #speech{position:fixed;top:var(--anchor);transform:translate(-50%,max(-100%,6px - var(--anchor)));width:max-content;max-width:min(76vw,288px);padding:9px 13px;border:1px solid #ffc66f79;background:#161923f2;border-radius:14px 14px 14px 4px;box-shadow:0 5px 18px #08091666;font-size:14px;line-height:1.5;text-align:left;z-index:1}
 #speech:after{content:'';position:absolute;left:var(--tip);top:100%;border:7px solid transparent;border-top:10px solid #161923f2}
