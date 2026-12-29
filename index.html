@@ -165,6 +165,16 @@ h2{font-size:14px;color:var(--gold);margin:17px 0 9px;letter-spacing:2px}
 #options kbd{background:#373f54;box-shadow:none;color:#fff;min-width:15px}
 #options b{margin-left:auto;color:#ffe1a0;font-size:13px;white-space:nowrap}
 #options button:hover,#options button:focus-visible,#dismiss:hover{border-color:#f4c761;background:#3a342c}
+.shopping #options button:first-child{background:linear-gradient(115deg,#543826,#352d2a);border-color:#eeb85f82}
+.shopping #options button:first-child kbd{background:#f1c577;color:#3a2719}
+.shopping #options span{font-weight:600;line-height:1.4}
+.shopping #options b{font-variant-numeric:tabular-nums}
+.shopping #lead{color:#ffdfac}
+@media(max-width:455px){
+ .shopping #options button{display:grid;grid-template-columns:25px 1fr;gap:1px 7px}
+ .shopping #options kbd{grid-row:span 2;text-align:center}
+ .shopping #options b{margin-left:0}
+}
 #card footer{font-size:12px;color:#aeb6c8;margin-top:10px}
 body.interacting #hud,body.interacting #touch,body.closeup #radar,body.closeup #stats,body.closeup #guide,body.closeup #progress,body.closeup #reticle,body.closeup #prompt,body.closeup #waypoint{display:none}
 @media(min-width:920px) and (min-height:580px){
