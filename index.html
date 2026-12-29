@@ -45,7 +45,8 @@ kbd{font:bold 13px Arial;border-radius:4px;color:#1c1b20;background:#fff6e7;min-
 #toast:not(:empty){padding:8px 15px;border-radius:6px;background:var(--ink);max-width:84vw;text-align:center;white-space:normal}
 #waypoint{top:6%;color:var(--gold);font-size:14px;font-weight:bold}
 #reticle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;box-shadow:0 0 2px 1px black;background:white}
-#reticle:after{content:"";position:absolute;inset:-8px;border:1.4px solid white;border-radius:50%;box-shadow:0 0 2px #111}
+#reticle:after{content:"";position:absolute;inset:-8px;border:1.4px solid white;border-radius:50%;box-shadow:0 0 2px #111;transition:inset .08s,border-color .08s,box-shadow .08s}
+#reticle.fire:after{inset:-10px;border-color:#ffd47e;box-shadow:0 0 9px #ff9d48}
 #reticle.hit:after{inset:-11px;border:3px dashed var(--gold)}
 #overlay,#wheel{background:#080b16ad;backdrop-filter:blur(9px);display:grid;place-items:center;z-index:4}
 #panel{touch-action:pan-y;display:flex;gap:34px;width:min(810px,94vw);max-height:94vh;overflow:auto;padding:28px 36px;border:1px solid #ffffff26;background:linear-gradient(128deg,#102d38f5,#101a29f7 65%);border-radius:14px;box-shadow:0 20px 80px #0006}
