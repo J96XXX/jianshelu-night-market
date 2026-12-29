@@ -135,7 +135,7 @@ h2{font-size:14px;color:var(--gold);margin:17px 0 9px;letter-spacing:2px}
 #life{height:5px;transition:width .22s}
 #caption{position:fixed;left:50%;transform:translateX(-50%);bottom:26%;max-width:78vw;width:max-content;background:#080a10dd;border-radius:6px;padding:9px 17px;font-size:clamp(15px,1.35vw,21px);font-weight:600;pointer-events:none;text-shadow:var(--shadow)}
 #speaker{color:var(--gold);margin-right:14px}
-#speech{position:fixed;transform:translate(-50%,-100%);width:max-content;max-width:min(76vw,288px);padding:9px 13px;border:1px solid #ffc66f79;background:#161923f2;border-radius:14px 14px 14px 4px;box-shadow:0 5px 18px #08091666;font-size:14px;line-height:1.5;text-align:left;z-index:1}
+#speech{position:fixed;top:var(--anchor);transform:translate(-50%,max(-100%,6px - var(--anchor)));width:max-content;max-width:min(76vw,288px);padding:9px 13px;border:1px solid #ffc66f79;background:#161923f2;border-radius:14px 14px 14px 4px;box-shadow:0 5px 18px #08091666;font-size:14px;line-height:1.5;text-align:left;z-index:1}
 #speech:after{content:'';position:absolute;left:var(--tip);top:100%;border:7px solid transparent;border-top:10px solid #161923f2}
 #speech.radio:after{display:none}
 #speechName{color:var(--gold);font-weight:bold;font-size:12px}
@@ -196,7 +196,9 @@ body.fishing #fishNotice:not(:empty){display:block;position:fixed;left:50%;trans
 #travel button{flex:1;white-space:nowrap}
 #panel #fishTrip{color:#ffeac4;background:#654326;border:1px solid #ffca79;font-weight:700}
 #panel #fishTrip:hover{background:#896239}
-body.fishing #hud,body.fishing #touch,body.fishing #edges,body.fishing #caption,#fishControls{display:none}
+body.fishing #hud{display:contents}
+body.fishing #hud>:not(#speech),body.fishing #touch,body.fishing #edges,body.fishing #caption,#fishControls{display:none}
+body.fishing #speech{top:max(3vh,env(safe-area-inset-top))!important;transform:translateX(-50%);max-width:min(288px,100vw - 148px);z-index:41}
 #fishControls button{position:fixed;z-index:44;touch-action:none;background:#102530dd;border:1px solid #dfbd78;color:#ffe9bd;border-radius:60px;font-size:15px;font-weight:bold;padding:12px;user-select:none}
 #fishControls [data-key=KeyQ]{top:max(3%,env(safe-area-inset-top));right:max(3%,env(safe-area-inset-right))}
 #fishControls button{min-height:44px;min-width:48px}
@@ -359,7 +361,8 @@ body.fishing #toast{display:none}
 </div>
 <h2>环境与显示</h2>
 <div class="slider"><label for="lookSpeed">鼠标灵敏度</label><input id="lookSpeed" type="range" min="0.35" max="2.4" step="0.05" value="1"><output id="lookValue" for="lookSpeed">1.00×</output></div>
-<button id="quality">画质 · 自动</button> <button id="audio">声音 · 开</button> <button id="bgm" aria-pressed="true">氛围音乐 · 开</button>
+<div class="slider"><label for="voiceLevel">语音音量</label><input id="voiceLevel" type="range" min="0" max="100" step="1" value="85"><output id="voiceValue" for="voiceLevel">85%</output></div>
+<button id="quality">画质 · 自动</button> <button id="audio">声音 · 开</button> <button id="bgm" aria-pressed="true">氛围音乐 · 开</button> <button id="voiceToggle" aria-pressed="true">对白语音 · 开</button>
 <button id="full">全屏</button> <button id="reset">回到拱门并复位车辆</button>
 </section>
 </div></div>
