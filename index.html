@@ -353,7 +353,7 @@ body.fishing #toast{display:none}
 <div id="edges"></div><div id="hurt"></div>
 <div id="hud">
 <header><div id="seal">丰<br>城</div><div><strong id="locationName">建设路夜市</strong><small id="clock">JIANSHE LU</small></div></header>
-<div id="progress"><div id="streetGoal">夜市寻味　<span id="score">0 / 5</span></div><div id="portGoal" hidden><b id="portName">丰城港</b>　<span>自由探索</span></div><div id="objective">到不同摊位尝尝小吃</div><div id="heat" hidden></div><button id="nmOpen" hidden>真人对局 · U</button></div>
+<div id="progress"><div id="streetGoal">首购返现　<span id="score"></span></div><div id="portGoal" hidden><b id="portName">丰城港</b>　</div><div id="objective"></div><div id="heat" hidden></div><button id="nmOpen" hidden>真人对局 · U</button></div>
 <button id="nmMarker" hidden></button><div id="waypoint"></div><div id="toast"></div>
 <div id="radar"><canvas width="440" height="440" id="map"></canvas><div id="district"></div></div>
 <div id="prompt" hidden></div><div id="reticle" hidden></div>
@@ -442,12 +442,12 @@ body.fishing #toast{display:none}
 </details>
 <h2>街头挑战</h2>
 <div class="row">寻找并击破金星气球<b id="hits"></b></div>
-<div class="row">到不同摊位购买小吃<b id="eaten"></b></div>
+<div class="row">首购摊位 · 每 5 家返 ¥30<b id="eaten"></b></div>
 <div class="row">夜市人物故事见闻<b id="stories"></b></div>
 <div class="row">拾取掉落金币<b id="coins"></b></div>
 </section>
 <section><div id="travel"><button id="nmMenu">真人对局　U</button><button id="toHome">回家导航</button><button id="portDrive">港口导航　P</button><button id="fishTrip">装备钓竿<span class="keyOnly">　Y</span></button></div>
-<small class="homeTip">恶搞之家　客厅木梯通二楼，靠近枪墙、保险柜或工作台按 E 存取，B 打开背包。轮盘可切换随身装备。海景窗边按 E 降窗，面海按空格跳出，或按 0 展开超长竿，按住开火蓄力后松开。弓、棍、竿和手电常备，不占格。从客厅出发，茶几泡茶，电视左侧书架取书，沙发看电视。门边开关灯，卧室睡到清晨可恢复体力并存档。睡醒在床边，重进在客厅。钱包、背包与装备在本机自动保存，寻味进度仅本次漫游有效。</small>
+<small class="homeTip">恶搞之家　客厅木梯通二楼，靠近枪墙、保险柜或工作台按 E 存取，B 打开背包。轮盘可切换随身装备。海景窗边按 E 降窗，面海按空格跳出，或按 0 展开超长竿，按住开火蓄力后松开。弓、棍、竿和手电常备，不占格。从客厅出发，茶几泡茶，电视左侧书架取书，沙发看电视。门边开关灯，卧室睡到清晨可恢复体力并存档。睡醒在床边，重进在客厅。钱包、背包与装备在本机自动保存，摊位首购进度也会保存。车票与故事仅限本次漫游。</small>
 <div id="fishLedger"><details><summary id="fishBook">海钓图鉴</summary><small id="fishHint"></small><div id="piers"></div><div id="species"></div></details><button id="fishSale">鱼篓为空</button></div>
 <h2>周边地图 · 选择目的地</h2><button id="islandRoute">群岛大桥 · 前往西礁岛</button><canvas id="mapPreview" width="440" height="440" aria-label="周边地图"></canvas><small class="osm">西礁岛街区 · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · <a id="osmData" download="key-west-odbl.json">地图数据</a></small><div id="places"></div>
 <div id="weatherPanel">
