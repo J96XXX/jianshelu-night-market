@@ -84,6 +84,9 @@ h2{font-size:14px;color:var(--gold);margin:17px 0 9px;letter-spacing:2px}
 #panel #trip button{min-height:44px;line-height:1.5;width:100%;text-align:left}
 #panel #trip #tasteRoute{background:#99e9d2;color:#102e35;font-weight:bold}
 #panel #trip #freeRoute{background:#ffe0a2;color:#2f240f;font-weight:bold}
+#panel #trip #tourRoute{margin-top:6px;color:var(--gold);border:1px solid #ffd48555;background:linear-gradient(105deg,#472e29,#1e3038)}
+#tourTicket{display:block;line-height:1.65;margin-top:5px;font-variant-numeric:tabular-nums}
+#panel #tourTicket.complete{color:#ffe3ab;background:radial-gradient(ellipse at top right,#d8703333,transparent 75%),#39292a;padding:10px 14px;border-block:1px dashed #ffa76499;border-radius:4px;letter-spacing:.5px}
 #panel #trip button:hover{filter:brightness(1.1)}
 #keyHelp summary{color:var(--sea);cursor:pointer}
 #panel summary{padding:6px 0}
@@ -405,7 +408,9 @@ body.fishing #toast{display:none}
 <div id="trip"><strong id="tripTitle"></strong><p id="tripTip"></p>
 <button id="freeRoute" hidden></button>
 <button id="tasteRoute" hidden></button>
-<button id="wishRoute" hidden></button></div>
+<button id="wishRoute" hidden></button>
+<button id="tourRoute" aria-describedby="tourTicket"></button>
+<small id="tourTicket"></small></div>
 <details id="gameRoutes"><summary id="playSummary">夜市小游戏</summary>
 <small>点选导航 · 到青色菱形旁按 E 或点互动<br>胜场和印章随本次漫游保留</small><div id="playList"></div>
 </details>
@@ -420,7 +425,7 @@ body.fishing #toast{display:none}
 </details>
 <details id="keyHelp"><summary>操作帮助 · 键鼠 / 触控 / 地图图例</summary>
 <div class="row">菜单与周边地图 · 返回<b>M · Esc</b></div>
-<div class="row">港口 / 返街导航<b>P</b></div>
+<div class="row">港口 / 返街 / 返港导航<b>P</b></div>
 <div class="row">移动 · 奔跑 · 跳跃<b>WASD · Shift · 空格</b></div>
 <div class="row">转动视角<b>移动鼠标 / 方向键</b></div>
 <div class="row">锁定鼠标 · 释放<b>点击画面 / L · Esc</b></div>
