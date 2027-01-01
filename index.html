@@ -399,6 +399,32 @@ body.fishing #toast{display:none}
  .airRead{top:34%}
 }
 @media(max-height:450px){.airRead{top:30%;font-size:10px}.airRead strong{font-size:22px}#airCompass{width:26px;height:26px;margin-top:6px}}
+#airSite,#airBoard,#airWalk{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 13px system-ui;color:#acffff;letter-spacing:.06em;text-shadow:0 1px 4px #00152f;background:#041d32ce;padding:7px 12px;border-radius:8px}
+#airSite{bottom:calc(6% + 52px)}
+#airSite:empty{display:none}
+#airBoard,#airWalk button{border:1px solid #71f1ff99;min-height:44px;touch-action:none;color:#fff}
+#airWalk{top:max(4%,env(safe-area-inset-top));display:flex;align-items:center;gap:8px}
+#airWalk button{background:#175467;padding:8px;border-radius:6px}
+#airBoard{top:65%;background:#0e5162e8;z-index:2}
+.airWalk #airBoard{top:auto;bottom:15%}
+body.interacting #airBoard,body.watching #airBoard,#overlay:not([hidden])~#airBoard,#wheel:not([hidden])~#airBoard{display:none}
+#airHud #airAim{display:none}
+#airSight{position:absolute;width:23px;height:23px;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 1.5px,transparent 2px);border:1px solid #afffff;border-radius:50%;box-shadow:0 0 4px #006076,inset 0 0 4px #006076}
+#airHit{position:absolute;top:30px;left:50%;transform:translateX(-50%);color:#ffce84;white-space:nowrap}
+#airSight.hit{border:2px solid #ffbb51;box-shadow:0 0 12px #ff7632}
+@media(pointer:coarse){
+ #airHud #airAim{display:block;position:absolute;bottom:var(--tb);right:calc(var(--tr) + var(--step) * 2);height:var(--key);width:var(--key);border-radius:50%;padding:0}
+ #airHud #airButtons #airFire{background:#99451cde;border-color:#ffc97b}
+ #airHud #airButtons #airLand{background:#146464dd}
+ #airSite{bottom:calc(var(--tb) + 3 * var(--step));font-size:12px}
+ #airBoard{top:47%}
+ .airWalk #airBoard{top:auto;bottom:26%}
+}
+@media(pointer:coarse) and (max-height:500px){
+ #airSite{bottom:var(--tb);max-width:calc(100vw - 7 * var(--step));white-space:normal;text-align:center;padding:4px}
+ #airHeight{top:23%}
+ .airWalk #airBoard{bottom:var(--tb)}
+}
 
 </style>
 </head>
@@ -413,11 +439,18 @@ body.fishing #toast{display:none}
  <div id="airControls"><button data-key="KeyV">视角</button><button data-key="KeyM">暂停</button></div>
  <div class="airRead" id="airVelocity"><strong id="airSpeed"></strong>KM/H</div>
  <div class="airRead" id="airHeight"><strong id="airAlt"></strong>ALT · M</div>
- <div id="airHelp"><b>W</b> 推进　<b>S</b> 制动　<b>A D</b> 转向　<b>空格 / C</b> 升降　<b>Shift</b> 加力　<b>R</b> 换落点　<b>Q</b> 领航降落 / 手动　<b>V</b> 视角　<b>H</b> 隐藏仪表</div>
- <div id="airButtons"><button data-key="KeyQ" id="airGuide">领航</button><button data-key="Space">上升</button>
+ <div id="airSite"></div>
+ <div id="airHelp"><b>W / S</b> 推进制动　<b>A D</b> 转向　<b>空格 / C</b> 升降　<b>Shift</b> 加力　<b>V</b> 视角　<b>H</b> 隐藏仪表<br>
+ <b>E</b> 就地降落 / 复飞　<b>R</b> 换目标　<b>Q</b> 领航 / 手动　<b>左键 / J</b> 脉冲炮　<b>F</b> 俯瞄</div>
+ <div id="airSight" hidden><span id="airHit"></span></div>
+ <div id="airButtons"><button data-key="KeyE" id="airLand">降落</button><button data-key="Fire" id="airFire">开火</button>
+ <button data-key="KeyQ" id="airGuide">领航</button><button data-key="Space">上升</button>
  <button data-key="ShiftLeft" id="airBoost">加力</button><button data-key="KeyC">下降</button></div>
+ <button id="airAim" data-key="KeyF">俯瞄</button>
 </div>
-<div id="airPause" hidden><b>航程暂停</b><button id="airContinue">继续飞行</button><button id="airExit">中止航程，返回原处</button></div>
+<div id="airWalk" hidden><b id="airWalkLabel"></b><button data-key="KeyV">视角</button><button data-key="KeyM">暂停</button></div>
+<button id="airBoard" hidden data-key="KeyI">登机起飞</button>
+<div id="airPause" hidden><b>海隼 07 · 暂停</b><button id="airContinue">继续</button><button id="airExit">中止航程，返回原处</button></div>
 
 <div id="hud">
 <header><div id="seal">丰<br>城</div><div><strong id="locationName">建设路夜市</strong><small id="clock">JIANSHE LU</small></div></header>
