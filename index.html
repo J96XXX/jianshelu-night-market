@@ -364,7 +364,9 @@ body.fishing #toast{display:none}
 #airUnit b{font:italic 900 16px Arial;letter-spacing:.19em}
 #airUnit small,#airRoute small{display:block;font-size:11px;letter-spacing:.23em;color:#94f4fa;margin-top:4px}
 #airRoute{left:50%;transform:translateX(-50%);width:clamp(134px,21vw,260px);text-align:center}
-#airRoute b{letter-spacing:.22em}
+#airHud #airGoal{padding:6px 7px;font:inherit;letter-spacing:.09em;color:#e2fcff;border-radius:15px}
+#airHud #airGoal:active{background:#1b7284}
+@media(pointer:coarse){#airHud #airGoal{min-height:44px}}
 #airRange{color:#ffdb96;margin-left:9px}
 #airRoute div{background:#a3dae659;height:2px;box-shadow:0 1px 4px #041f3e;margin-top:8px}
 #airTrack{display:block;height:100%;background:#93fcff;transform-origin:left;box-shadow:0 0 8px #abfaff}
@@ -392,8 +394,8 @@ body.fishing #toast{display:none}
  #airUnit{padding-left:5px;left:3%}#airUnit b{font-size:11px}#airUnit small{font-size:10px;letter-spacing:.05em}
  #airHud #airControls button{padding:0;min-height:44px;width:44px;font-size:12px}
  #airControls{gap:3px;right:2%}
- #airRoute{width:109px;font-size:12px}
- #airRoute b{letter-spacing:.04em}#airRange{margin-left:4px}
+ #airRoute{width:122px;font-size:12px}
+ #airHud #airGoal{padding:5px 2px;letter-spacing:0}#airRange{margin-left:4px}
  .airRead{top:34%}
 }
 @media(max-height:450px){.airRead{top:30%;font-size:10px}.airRead strong{font-size:22px}#airCompass{width:26px;height:26px;margin-top:6px}}
@@ -406,12 +408,12 @@ body.fishing #toast{display:none}
 <div id="edges"></div><div id="hurt"></div>
 <div id="airHud" hidden>
  <div id="airUnit"><b>HF / 07</b><small>海 隼　·　丰 城</small></div>
- <div id="airRoute"><b id="airGoal"></b><span id="airRange"></span><div><i id="airTrack"></i></div>
+ <div id="airRoute"><button id="airGoal" data-key="KeyR" aria-label="切换降落点" title="切换降落点 (R)"></button><span id="airRange"></span><div><i id="airTrack"></i></div>
   <small id="airMode"></small><span id="airCompass"><i id="airNeedle"></i></span></div>
  <div id="airControls"><button data-key="KeyV">视角</button><button data-key="KeyM">暂停</button></div>
  <div class="airRead" id="airVelocity"><strong id="airSpeed"></strong>KM/H</div>
  <div class="airRead" id="airHeight"><strong id="airAlt"></strong>ALT · M</div>
- <div id="airHelp"><b>W</b> 推进　<b>S</b> 制动　<b>A D</b> 转向　<b>空格 / C</b> 升降　<b>Shift</b> 加力　<b>Q</b> 领航　<b>V</b> 视角　<b>H</b> 隐藏仪表</div>
+ <div id="airHelp"><b>W</b> 推进　<b>S</b> 制动　<b>A D</b> 转向　<b>空格 / C</b> 升降　<b>Shift</b> 加力　<b>R</b> 换落点　<b>Q</b> 领航降落 / 手动　<b>V</b> 视角　<b>H</b> 隐藏仪表</div>
  <div id="airButtons"><button data-key="KeyQ" id="airGuide">领航</button><button data-key="Space">上升</button>
  <button data-key="ShiftLeft" id="airBoost">加力</button><button data-key="KeyC">下降</button></div>
 </div>
@@ -458,7 +460,7 @@ body.fishing #toast{display:none}
 <div id="overlay" hidden role="dialog" aria-label="夜市漫游菜单">
 <div id="panel">
 <section><div id="welcome"><h1>建设路夜市</h1><button id="resume">继续漫游<span class="keyOnly">　M</span></button></div>
-<button id="flightTrip">海隼 07　机甲起飞 <small>丰城港 ⇄ 西礁岛　<span class="keyOnly">I</span></small></button>
+<button id="flightTrip">海隼 07　机甲起飞 <small>全图自由飞　<span class="keyOnly">I</span></small></button>
 <details id="festival"><summary><svg width="27" height="34" viewBox="0 0 32 40" aria-hidden="true">
 <defs><radialGradient id="ember"><stop stop-color="#ffca65"/><stop offset="1" stop-color="#db482d"/></radialGradient></defs>
 <path d="M16 0v40m-4-9h8M10 6h12M10 29h12" stroke="#ffd584" stroke-width="2"/>
