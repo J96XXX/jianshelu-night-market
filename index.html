@@ -16,7 +16,16 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #hud{pointer-events:none;text-shadow:var(--shadow)}
 [hidden]{display:none!important}
 #load{background:radial-gradient(ellipse at 40% 60%,#283041,#0e111c);display:grid;place-content:center;text-align:center;z-index:10}
-#load strong{font-size:46px;font-style:italic;letter-spacing:4px}
+#skyStart{display:flex;align-items:center;gap:12px;text-align:left;width:min(316px,88vw);min-height:76px;justify-self:center;margin:16px 0 5px;padding:8px 12px 8px 7px;cursor:pointer;touch-action:manipulation;border:1px solid #88c8ef;border-radius:15px;background:linear-gradient(105deg,#0a4f8d,#102b50);box-shadow:inset 0 1px #ffffff25,0 6px 16px #06142970;font:700 17px/1.4 system-ui}
+#skyStart input{margin-left:auto;flex:none;width:22px;height:22px;accent-color:#ffd67f;cursor:pointer}
+#skyStart svg{width:74px;flex:none}
+#skyStart small{display:block;font:500 12px/1.5 system-ui;color:#c5efff}
+#skyStart:focus-within,#skyStart:has(:checked){outline:2px solid #ffdb89;outline-offset:2px}
+#skyStart:has(:checked) small{color:#ffde96}
+#skyStart small:after{content:"载入后直达蓝顶广场"}
+#skyStart:has(:checked) small:after{content:"已选直达 · 再点取消"}
+@media(max-height:340px){#load{overflow:auto;align-content:safe center}#skyStart{margin-top:6px}}
+#load strong{font-size:clamp(31px,9vw,46px);font-style:italic;letter-spacing:4px}
 #load span{margin-top:18px;letter-spacing:3px;color:var(--gold)}
 header{position:absolute;top:4%;left:3%;display:flex;gap:13px;align-items:center}
 #seal{display:grid;place-items:center;background:#bc3727;border:1px solid #ffc7a6;box-shadow:0 2px 7px #100c1777;border-radius:4px;width:35px;height:40px;font:900 14px/16px KaiTi,serif;text-shadow:none;transform:rotate(-5deg)}
@@ -726,7 +735,19 @@ body.interacting #airBoard,body.watching #airBoard,body:has(#overlay:not([hidden
   <button id="nmExit">退出　×</button>
 </div>
 
-<div id="load"><strong>建设路夜市</strong><span id="loading">正在载入丰城街区…</span><small class="osm">西礁岛街区 · © OpenStreetMap contributors · ODbL 1.0</small></div>
+<div id="load"><strong>建设路夜市</strong><span id="loading">正在载入丰城街区…</span>
+<label id="skyStart">
+ <svg viewBox="0 0 84 60" aria-hidden="true">
+  <circle cx="62" cy="16" r="12" fill="#ffce83"/>
+  <path fill="#66b2db" d="M1 38l21-12 12 8 30-7 18 7v19H1z"/>
+  <path fill="#ffdc87" d="M28 1h3v11h-3zM25 4h9v2h-9z"/>
+  <path fill="#339fff" d="M12 29a17 18 0 0 1 34 0z"/><path fill="#1659c0" d="M30 11q15 1 16 18H34q3-9-4-18"/>
+  <path fill="#fff7e8" d="M10 28h38v4H10zM13 32h32v17h-32zM47 38q11-18 22 0v11H47z"/>
+  <path fill="#174980" d="M24 49v-8a5 5 0 0 1 10 0v8zM16 35h4v6h-4zM38 35h4v6h-4zM53 39h5v9h-5z"/>
+  <path fill="none" stroke="#6edfff" stroke-width="2" d="M4 53q6-3 12 0t12 0 12 0 12 0 12 0 12 0M26 58h23"/>
+ </svg>
+ <b>圣托里尼<small></small></b><input id="skyStartChoice" aria-label="载入后直达圣托里尼蓝顶广场" type="checkbox" autocomplete="off">
+</label><small class="osm">西礁岛街区 · © OpenStreetMap contributors · ODbL 1.0</small></div>
 <!-- Microsoft Rocketbox Male_Adult_10, MIT. Converted with rocketbox-threejs. -->
 <script type="application/octet-stream" id="heroModel"></script>
 <script type="application/octet-stream" id="heroAnimations"></script>
