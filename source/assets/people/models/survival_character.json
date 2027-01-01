@@ -1,0 +1,101 @@
+{
+  "sourceSHA256": "3ff9a801257140d913aa2a3b0bf5a016dfc3389db2d639bc35390e5d9a9f120a",
+  "inputBytes": 9439164,
+  "referenceSHA256": "8e3f2bfd613c3ad8d88bbcfa739a80b0a6022d53278dd08fea1bc14ec65ad9f3",
+  "joints": 126,
+  "weightedJoints": 110,
+  "sourceShapes": 93,
+  "parts": {
+    "Jacket": {
+      "sourcePoints": 5335,
+      "points": 1297,
+      "sourceTriangles": 10446,
+      "triangles": 2450,
+      "maxInputSumError": 4.516914486885071e-08
+    },
+    "Eyebrows": {
+      "sourcePoints": 2602,
+      "points": 282,
+      "sourceTriangles": 2334,
+      "triangles": 190,
+      "maxInputSumError": 0.0
+    },
+    "Hair": {
+      "sourcePoints": 31515,
+      "points": 1902,
+      "sourceTriangles": 38428,
+      "triangles": 1700,
+      "maxInputSumError": 3.725290298461914e-08
+    },
+    "Backpack": {
+      "sourcePoints": 11201,
+      "points": 1213,
+      "sourceTriangles": 22175,
+      "triangles": 2349,
+      "maxInputSumError": 0.0026840908685699105
+    },
+    "Gloves": {
+      "sourcePoints": 1354,
+      "points": 519,
+      "sourceTriangles": 2580,
+      "triangles": 990,
+      "maxInputSumError": 4.528556019067764e-08
+    },
+    "Mouth1": {
+      "sourcePoints": 4149,
+      "points": 248,
+      "sourceTriangles": 8203,
+      "triangles": 483,
+      "maxInputSumError": 0.0
+    },
+    "Body3": {
+      "sourcePoints": 9132,
+      "points": 1872,
+      "sourceTriangles": 18180,
+      "triangles": 3700,
+      "maxInputSumError": 4.284083843231201e-08
+    },
+    "Eyeleash": {
+      "sourcePoints": 5628,
+      "points": 232,
+      "sourceTriangles": 4824,
+      "triangles": 160,
+      "maxInputSumError": 0.0
+    },
+    "Eye": {
+      "sourcePoints": 844,
+      "points": 259,
+      "sourceTriangles": 1680,
+      "triangles": 510,
+      "maxInputSumError": 0.0
+    },
+    "Jeans": {
+      "sourcePoints": 2145,
+      "points": 763,
+      "sourceTriangles": 4058,
+      "triangles": 1420,
+      "maxInputSumError": 4.17931005358696e-08
+    },
+    "Shoes": {
+      "sourcePoints": 4592,
+      "points": 898,
+      "sourceTriangles": 8012,
+      "triangles": 1389,
+      "maxInputSumError": 4.470348358154297e-08
+    }
+  },
+  "maxWeightError": 2.976390089948211e-08,
+  "maxSumError": 4.377216100692749e-08,
+  "vertices": 11609,
+  "influences": 39965,
+  "aboveFour": 3727,
+  "maxInfluences": 18,
+  "sourcePoints": 78497,
+  "points": 9485,
+  "sourceTriangles": 120920,
+  "triangles": 15341,
+  "glbSHA256": "10deb7f100d5c0da10b9edd5d70cd79c4ef0a527f35f93e138acd32e084ff815",
+  "glbBytes": 1451516,
+  "gzipBytes": 378952,
+  "gzipSHA256": "6222079419d8fe694eab3380d97da0437fc7da101385cd66c92a9bafda7108d7"
+}

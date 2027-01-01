@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>丰城建设路夜市 · 究极版</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+:root{color-scheme:dark;--gold:#ffd37c;--ink:#0e2230ed;--sea:#79ded0;--paper:#fff1d5;--shadow:0 2px 5px #080815dd,0 0 15px #09061399}
+body{margin:0;color:#fff;background:#090b16;font:15px "Microsoft YaHei",sans-serif;overflow:hidden;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+#stage,#load,#overlay,#wheel,#hud,#edges{position:fixed;inset:0;width:100%;height:100%}
+#stage{outline:none;cursor:crosshair}
+#stage:active{cursor:crosshair}
+#edges{pointer-events:none;background:linear-gradient(#08091485,transparent 20%,transparent 70%,#080a1759)}
+#hud{pointer-events:none;text-shadow:var(--shadow)}
+[hidden]{display:none!important}
+#load{background:radial-gradient(ellipse at 40% 60%,#283041,#0e111c);display:grid;place-content:center;text-align:center;z-index:10}
+#load strong{font-size:46px;font-style:italic;letter-spacing:4px}
+#load span{margin-top:18px;letter-spacing:3px;color:var(--gold)}
+header{position:absolute;top:4%;left:3%;display:flex;gap:13px;align-items:center}
+#seal{display:grid;place-items:center;background:#bc3727;border:1px solid #ffc7a6;box-shadow:0 2px 7px #100c1777;border-radius:4px;width:35px;height:40px;font:900 14px/16px KaiTi,serif;text-shadow:none;transform:rotate(-5deg)}
+header strong{display:block;letter-spacing:2px;font-size:clamp(21px,2vw,33px);font-family:KaiTi,STKaiti,serif;font-weight:900}
+header small{font:700 11px Arial;letter-spacing:3.4px;color:#ffeabc}
+#progress{position:absolute;right:3%;top:4%;text-align:right;font-weight:bold}
+#progress span{color:var(--gold);font-size:20px}
+#heat{margin-top:5px;font-size:13px;font-weight:bold;color:#ff9070;letter-spacing:1.5px;text-shadow:0 0 8px #ff4040aa}
+#objective{margin-top:7px;font-weight:400;font-size:13px}
+#radar{position:absolute;left:3%;bottom:5%;width:clamp(140px,14vw,214px);aspect-ratio:1}
+#map{width:100%;height:100%;filter:drop-shadow(0 3px 9px #0d0f1baa)}
+#district{position:absolute;bottom:0;width:100%;text-align:center;font-weight:bold;letter-spacing:2px}
+#stats{position:absolute;right:3%;bottom:5%;text-align:right}
+#weapon{font:bold 18px "Microsoft YaHei";display:flex;gap:12px;align-items:center;justify-content:end}
+#weapon svg,.slot svg{fill:currentColor;width:65px;height:35px;filter:drop-shadow(0 2px 3px #1118)}
+#counter{font:italic 900 36px Arial;letter-spacing:.5px}
+#counter small{font:700 13px Arial;color:var(--gold)}
+#money{font:bold 19px Arial;color:#a0f4c4;margin-top:3px}
+kbd{font:bold 13px Arial;border-radius:4px;color:#1c1b20;background:#fff6e7;min-width:22px;padding:4px 6px;text-align:center;display:inline-block;text-shadow:none;box-shadow:0 2px 0 #b7b4ac}
+#guide,#prompt,#toast,#waypoint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+#guide{bottom:5%;font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(94vw - 536px)}
+#guide kbd:not(:first-child){margin-left:10px}
+#prompt{bottom:16%;background:var(--ink);padding:10px 16px;border-radius:7px;font-weight:bold}
+#prompt kbd{background:var(--gold);margin-right:10px}
+#toast{top:15%;font-weight:bold;font-size:16px;color:#ffecbd}
+#toast:not(:empty){padding:8px 15px;border-radius:6px;background:var(--ink);max-width:84vw;text-align:center;white-space:normal}
+#waypoint{top:6%;color:var(--gold);font-size:14px;font-weight:bold}
+#reticle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;box-shadow:0 0 2px 1px black;background:white}
+#reticle:after{content:"";position:absolute;inset:var(--gap,-8px);border:1.4px solid white;border-radius:50%;box-shadow:0 0 2px #111;transition:inset .05s,border-color .08s}
+#reticle.ads{background:#9cfff3}
+#reticle.ads:after{border-color:#9cfff3}
+#reticle.fire:after{border-color:#ffd47e;box-shadow:0 0 9px #ff9d48}
+#reticle.hit:before{content:"";position:absolute;inset:-13px;background:linear-gradient(45deg,transparent 47%,var(--gold) 48% 52%,transparent 53%),linear-gradient(-45deg,transparent 47%,var(--gold) 48% 52%,transparent 53%);mask:radial-gradient(transparent 36%,black 39%);filter:drop-shadow(0 1px 1px #161007)}
+#incoming{position:absolute;left:50%;top:50%;width:clamp(96px,20vmin,160px);aspect-ratio:1;pointer-events:none}
+#incoming:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -36deg,transparent,#ff5b30 28deg,#ffe6b1 36deg,#ff5b30 44deg,transparent 72deg);mask:radial-gradient(closest-side,transparent 83%,black 86% 97%,transparent)}
+#overlay,#wheel{background:#080b16ad;backdrop-filter:blur(9px);display:grid;place-items:center;z-index:4}
+#panel{touch-action:pan-y;display:flex;gap:34px;width:min(810px,94vw);max-height:94vh;overflow:auto;padding:28px 36px;border:1px solid #ffffff26;background:linear-gradient(128deg,#102d38f5,#101a29f7 65%);border-radius:14px;box-shadow:0 20px 80px #0006}
+#panel section{flex:1;min-width:0}
+h1{font-size:26px;letter-spacing:3px;margin:0 0 17px}
+h2{font-size:14px;color:var(--gold);margin:17px 0 9px;letter-spacing:2px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;gap:14px;color:#dddde3;font-size:14px}
+.row b{font-weight:600;color:white}
+.slider{display:flex;align-items:center;gap:10px;padding:8px 0;color:#dddde3;font-size:14px}
+.slider label{white-space:nowrap}
+.slider input{flex:1;min-width:90px;accent-color:var(--gold);cursor:pointer}
+.slider output{min-width:46px;text-align:right;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+#panel button{padding:9px 12px;border-radius:5px;margin:3px 0;background:#223b48;font-size:14px}
+#panel button:hover,#panel #resume{background:var(--gold);color:#181828}
+#weatherPanel{margin-top:14px;padding:9px 12px;border:1px solid #ffffff26;border-radius:9px;background:#0819209e}
+#weatherPanel .row{color:#ffe4a7;font-variant-numeric:tabular-nums}
+#skyChoices,.weatherActions{display:flex;gap:5px}
+#weatherPanel button{flex:1;padding:8px 1px;font-size:13px}
+#weatherPanel button[aria-pressed=true]{background:var(--gold);color:#211921;font-weight:bold}
+#weatherPanel .weatherActions button{border:1px solid #ffffff29;background:transparent}
+#weatherPanel #lockWeather[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+#clock{font-variant-numeric:tabular-nums;letter-spacing:1px;white-space:nowrap}
+#panel #portDrive{display:block;width:100%;background:#176862;color:#edfffc;font-weight:bold;border:1px solid #69e2d6}
+#panel #portDrive:hover{background:#238d84}
+#welcome{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
+#welcome h1{margin:0;font-size:clamp(18px,5vw,24px);letter-spacing:1px}
+#panel #resume{font-weight:bold;flex-shrink:0}
+#trip{padding:12px 14px;border:1px solid #79ded045;background:linear-gradient(110deg,#184749,#112e39);border-radius:9px}
+#tripTitle{color:var(--gold);letter-spacing:1px}
+#tripTip{color:#e3f3ee;font-size:14px;line-height:1.65;margin:6px 0}
+#panel #trip button{min-height:44px;line-height:1.5;width:100%;text-align:left}
+#panel #trip #tasteRoute{background:#99e9d2;color:#102e35;font-weight:bold}
+#panel #trip #freeRoute{background:#ffe0a2;color:#2f240f;font-weight:bold}
+#panel #trip #tourRoute{margin-top:6px;color:var(--gold);border:1px solid #ffd48555;background:linear-gradient(105deg,#472e29,#1e3038)}
+#tourTicket{display:block;line-height:1.65;margin-top:5px;font-variant-numeric:tabular-nums}
+#panel #tourTicket.complete{color:#ffe3ab;background:radial-gradient(ellipse at top right,#d8703333,transparent 75%),#39292a;padding:10px 14px;border-block:1px dashed #ffa76499;border-radius:4px;letter-spacing:.5px}
+#panel #trip button:hover{filter:brightness(1.1)}
+#keyHelp summary{color:var(--sea);cursor:pointer}
+#panel summary{padding:6px 0}
+@media(pointer:coarse){
+ #panel button,#panel summary{min-height:44px}
+ #panel summary{line-height:32px}
+ .keyOnly{display:none}
+}
+.osm{display:block;text-align:center;font:12px/1.75 system-ui;color:#b2c5d7;margin:8px auto}
+.osm a{color:#bbe8e2;text-decoration:underline;text-underline-offset:2px}
+#panel #islandRoute{width:100%;background:#185767;color:#edfffc;border:1px solid #70c6d2}
+#places button{display:flex;width:100%;justify-content:space-between}
+#places span{color:var(--sea)}
+#places button:hover span{color:#181828}
+#dial{position:relative;width:min(480px,82vh,88vw);aspect-ratio:1;background:radial-gradient(circle,#11141e 0 26%,transparent 26% 27%,#101420ce 27% 72%,#ffffff87 72% 73%,transparent 73%);border-radius:50%;display:grid;place-items:center}
+.slot{width:23%;height:20%;position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;align-content:center;gap:2px;color:#ddd;font-size:12px;text-align:center}
+.slot svg{width:54px;height:28px}
+.slot.active{color:var(--gold);filter:drop-shadow(0 0 8px #ffb12066)}
+#buffs{display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:4px;max-width:260px;margin-left:auto}
+#buffs span{font:700 11px "Microsoft YaHei",sans-serif;padding:2px 7px;border-radius:10px;background:#101420d8;border:1px solid #ffd36588;color:#ffe6a3}
+#dial em{text-align:center;font-style:normal;font-weight:bold;font-size:14px}
+#touch{display:none}
+@media(pointer:coarse){
+ :root{
+  --tl:max(3vw,env(safe-area-inset-left));--tr:max(3vw,env(safe-area-inset-right));
+  --tt:max(2vh,env(safe-area-inset-top));--tb:max(5vh,env(safe-area-inset-bottom));
+  --key:clamp(44px,min(14vw,14vh),54px);--step:calc(var(--key) + 8px);--pad:min(112px,30vw,32vh)
+ }
+ #touch{display:block;position:fixed;inset:var(--tt) var(--tr) var(--tb) var(--tl);pointer-events:none}
+ #touch button,#pad{pointer-events:auto;position:absolute;touch-action:none;border-radius:50%;border:1px solid #ffecd492;background:#091b29ce;box-shadow:inset 0 1px 4px #ffefd427,0 2px 6px #04101c50}
+ #touch button{font-size:14px;font-weight:bold;color:var(--paper);width:var(--key);height:var(--key);padding:0;bottom:0;right:0;-webkit-tap-highlight-color:transparent}
+ #touch button[data-key=KeyE]{background:#ffda90ef;color:#132838;border-color:#fff3d1}
+ #touch button:active{box-shadow:inset 0 0 0 3px var(--sea);filter:brightness(1.3)}
+ #touch [data-key=KeyM],#touch [data-key=KeyB]{left:0;top:max(58px,20%);right:auto;bottom:auto;border-radius:14px}
+ #touch [data-key=KeyB]{left:var(--step)}
+ #touch [data-key=KeyE],#touch [data-key=Fire],#touch #extraTouch{bottom:var(--step)}
+ #touch [data-key=KeyK]{bottom:calc(2 * var(--step))}
+ #touch [data-key=Space],#touch [data-key=Fire]{right:var(--step)}
+ #touch [data-key=Next],#touch #extraTouch{right:calc(2 * var(--step))}
+ #touch button#extraTouch{border-color:var(--sea);color:var(--sea)}
+ #touch button#extraTouch[data-key=KeyT]{color:#ffbfaa;border-color:#efa183}
+ #pad{bottom:0;left:0;width:var(--pad);height:var(--pad);display:grid;place-items:center;background:radial-gradient(#142534b5,#152b39a1);border-color:#bcefeea1}
+ #stick{width:39%;height:39%;border-radius:50%;background:#dafff6bc;box-shadow:0 2px 8px #04121eb0}
+ #guide,#radar{display:none}
+}
+@media(max-height:540px),(max-width:740px){
+ #panel{padding:16px;gap:16px}
+ #radar{width:108px} #district{font-size:12px}
+ #counter{font-size:24px} #weapon{font-size:14px} #prompt{bottom:22%}
+ #objective{font-size:11px} #progress{font-size:12px}
+ #toast{font-size:15px;top:23%}
+}
+@media(max-width:720px){#panel{display:block;padding:14px}.row{font-size:13px}.row b{text-align:right}}
+#hurt{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 110px #ffbe50;opacity:0}
+#hp{font-size:12px;margin:10px 0 6px;font-weight:700}
+#track{width:120px;background:#0d1522ca;border:1px solid #fffa;border-radius:4px;overflow:hidden;margin-left:auto}
+#life{height:5px;transition:width .22s}
+#caption{position:fixed;left:50%;transform:translateX(-50%);bottom:26%;max-width:78vw;width:max-content;background:#080a10dd;border-radius:6px;padding:9px 17px;font-size:clamp(15px,1.35vw,21px);font-weight:600;pointer-events:none;text-shadow:var(--shadow)}
+body.interacting #caption{z-index:6;left:clamp(140px,24vw,420px);bottom:22%;max-width:min(38vw,340px);pointer-events:none;border:1px solid #ffc66f79;border-radius:13px 13px 13px 4px}
+@media(max-width:760px){body.interacting #caption{left:50%;max-width:90vw;bottom:auto;top:4px;padding:4px 10px;font-size:12px}}
+#speaker{color:var(--gold);margin-right:14px}
+#speech{position:fixed;top:var(--anchor);transform:translate(-50%,max(-100%,6px - var(--anchor)));width:max-content;max-width:min(76vw,288px);padding:9px 13px;border:1px solid #ffc66f79;background:#161923f2;border-radius:14px 14px 14px 4px;box-shadow:0 5px 18px #08091666;font-size:14px;line-height:1.5;text-align:left;z-index:1}
+#speech:after{content:'';position:absolute;left:var(--tip);top:100%;border:7px solid transparent;border-top:10px solid #161923f2}
+#speech.radio:after{display:none}
+#speechName{color:var(--gold);font-weight:bold;font-size:12px}
+#rapport{color:#ffad92;font-size:12px;float:right;margin-left:12px}
+#words{clear:both}
+#responses{margin-top:6px;display:flex;gap:6px}
+#responses[hidden]{display:none}
+#responses button{font-size:13px;font-weight:700;padding:5px 11px;background:#fcda96;color:#282333;border-radius:7px;flex:1;white-space:nowrap}
+#responses button+button{background:#63373a;color:#ffd1be}
+#responses button:active{filter:brightness(1.35)}
+#reply{color:#a6eee0;font-size:13px}
+@media(pointer:coarse){#responses button{pointer-events:auto;min-height:44px}}
+@media(max-height:500px){#speech{font-size:12px;padding:5px 9px;line-height:1.3}}
+#sheet{position:fixed;inset:0;z-index:5;background:linear-gradient(90deg,#080c1715 20%,#040611b3);display:flex;align-items:center;justify-content:flex-end;padding:0 5vw}
+#card{box-sizing:border-box;width:min(426px,90vw);max-height:92vh;background:#111420f7;padding:24px;border-radius:15px;border:1px solid #fcd38852;box-shadow:0 22px 90px #0008;display:flex;flex-direction:column}
+.topline,.topline button,#options button{display:flex;align-items:center}
+.topline small{color:var(--gold);letter-spacing:3px;font-size:14px;font-weight:bold}
+.topline strong{margin-left:auto;color:#9aefc7}
+#dismiss{justify-content:center;margin-left:15px;font:23px Arial;width:32px;height:32px;background:#ffffff12;border-radius:50%}
+#card h1{font-size:24px;margin:12px 0 0;letter-spacing:1px}
+#lead{color:#e2e1da;line-height:1.6;margin:10px 0 18px}
+#options{overflow:auto;touch-action:pan-y}
+#options button{width:100%;gap:10px;padding:14px 11px;text-align:left;border:1px solid transparent;border-radius:7px;background:#242938;margin-bottom:6px}
+#options kbd{background:#373f54;box-shadow:none;color:#fff;min-width:15px}
+#options b{margin-left:auto;color:#ffe1a0;font-size:13px;white-space:nowrap}
+#options button:hover,#options button:focus-visible,#dismiss:hover{border-color:#f4c761;background:#3a342c}
+.shopping #options button:first-child{background:linear-gradient(115deg,#543826,#352d2a);border-color:#eeb85f82}
+.shopping #options button:first-child kbd{background:#f1c577;color:#3a2719}
+.shopping #options span{font-weight:600;line-height:1.4}
+.shopping #options b{font-variant-numeric:tabular-nums}
+.shopping #lead{color:#ffdfac}
+@media(max-width:455px){
+ .shopping #options button{display:grid;grid-template-columns:25px 1fr;gap:1px 7px}
+ .shopping #options kbd{grid-row:span 2;text-align:center}
+ .shopping #options b{margin-left:0}
+}
+#card footer{font-size:12px;color:#aeb6c8;margin-top:10px}
+body.interacting #hud,body.interacting #touch,body.closeup #radar,body.closeup #stats,body.closeup #guide,body.closeup #progress,body.closeup #reticle,body.closeup #prompt,body.closeup #waypoint{display:none}
+@media(min-width:920px) and (min-height:580px){
+ body.gateApproach #waypoint:empty + #toast{top:5%}
+}
+@media(max-width:919px){
+ body.gateApproach #toast:not(:empty){top:auto;bottom:32%;font-size:13px}
+}
+body.closeup #toast{top:auto;bottom:5%;font-size:14px}
+@media(max-height:510px),(max-width:560px){
+ #card{padding:12px}#card h1{margin-top:3px;font-size:19px}#card footer{display:none}
+ #options button{font-size:13px;padding:8px 5px;gap:5px}#options b{font-size:11px}#lead{margin:4px 0 8px;font-size:13px}
+ #caption{bottom:37%;padding:6px 10px}#prompt{font-size:12px;max-width:85vw;white-space:normal}
+}
+#fishNotice{display:none}
+body.fishing #fishNotice:not(:empty){display:block;position:fixed;left:50%;transform:translateX(-50%);top:3%;border-radius:16px;color:#ffe9bd;padding:8px 16px;background:#0d1a21de;z-index:45;text-align:center;width:max-content;max-width:calc(100vw - 184px);overflow-wrap:anywhere;pointer-events:none}
+#fishLedger{margin-top:6px;display:flex;align-items:start;gap:12px;font-size:13px}
+#fishLedger details{flex:1}
+#fishLedger summary{cursor:pointer;color:#a9efd8;padding:10px 0}
+#species{line-height:1.8;color:#76909c}
+#species .known{color:#ffdfad;margin-bottom:4px}
+#species small{display:block;color:#aedbcf;font-size:12px}
+@media(max-width:520px){#fishLedger{flex-wrap:wrap}#fishLedger details[open]{min-width:100%}}
+#panel #fishSale{color:#ffe2ac;padding:6px 8px}
+#panel #fishSale:disabled{color:#89989a;background:transparent}
+#travel{display:flex;gap:8px;flex-wrap:wrap}
+#panel #toHome{background:#f9cb79;color:#142e33;font-weight:bold}
+#panel #toHome:hover{background:#ffe6a1}
+.homeTip{display:block;margin:9px 0;color:#ddceb4;line-height:1.6}
+#sleepShade{position:fixed;inset:0;background:#000;z-index:9999;pointer-events:none}
+.sleeping #hud,.sleeping #touch{visibility:hidden}
+#travel button{flex:1;white-space:nowrap}
+#panel #fishTrip{color:#ffeac4;background:#654326;border:1px solid #ffca79;font-weight:700}
+#panel #fishTrip:hover{background:#896239}
+body.fishing #hud{display:contents}
+body.fishing #hud>:not(#speech),body.fishing #edges,body.fishing #caption,#fishControls{display:none}
+body.fishing #speech{top:max(3vh,env(safe-area-inset-top))!important;transform:translateX(-50%);max-width:min(288px,100vw - 148px);z-index:41}
+#fishControls button{position:fixed;z-index:44;touch-action:none;background:#102530dd;border:1px solid #dfbd78;color:#ffe9bd;border-radius:60px;font-size:15px;font-weight:bold;padding:12px;user-select:none}
+#fishControls button{min-height:44px;min-width:48px}
+#fishControls #sellTouch{top:max(3%,env(safe-area-inset-top));left:max(3%,env(safe-area-inset-left))}
+@media(pointer:coarse){body.fishing #fishControls{display:block}}
+body.fishing #toast{display:none}
+/* Let the notice rows grow with their text. Keep the sight independent of the HUD grid. */
+@media(pointer:coarse),(max-width:919px),(max-height:560px){
+ #hud{display:grid;grid-template: auto auto auto minmax(0,1fr) auto auto / repeat(2,minmax(0,1fr));padding:2vh 3vw 4vh;align-items:start}
+ #hud header,#progress,#hud #waypoint,#hud #toast,#hud #prompt,#hud #stats{position:static;transform:none}
+ #hud header{gap:6px}header strong{font-size:18px}header small{letter-spacing:0;font-size:11px}
+ #progress{grid-column:2;grid-row:1;font-size:12px}#progress span{font-size:15px}
+ #objective,#heat{font-size:11px;margin-top:3px}
+ #guide{display:none}
+ #hud #waypoint,#hud #toast,#hud #prompt,#hud #stats{grid-column:1/-1;justify-self:center;text-align:center;white-space:normal;font-size:13px}
+ #hud #waypoint{grid-row:2;color:#ffda88}
+ #hud #toast{grid-row:3}
+ #hud #toast:not(:empty),#hud #prompt{margin-block:3px;padding:5px 9px;line-height:1.35}
+ #hud #prompt{grid-row:5}
+ #hud #prompt,#hud #stats{margin-left:104px}
+ #stats{display:flex}
+ #hud #stats{grid-row:6;align-items:center;justify-content:center;gap:3px 10px;flex-wrap:wrap;max-width:440px;background:#0b101cbf;padding:5px 9px;border-radius:8px}
+ #buffs{max-width:100%;margin:0;justify-content:center}#buffs:empty{display:none}
+ #weapon{gap:4px;font-size:13px}#weapon svg{width:36px;height:21px}
+ #counter{font-size:18px}#money,#hp{margin:0;font-size:13px}#track{width:76px;margin:0}
+ #radar{width:96px}
+}
+@media(max-width:480px){#seal{display:none}}
+@media(min-width:920px) and (min-height:561px) and (pointer:fine){
+ #prompt,#toast:not(:empty){width:max-content;max-width:calc(94vw - 500px);white-space:normal;text-align:center}
+}
+@media(pointer:coarse){
+ #hud{padding:var(--tt) var(--tr) var(--tb) var(--tl)}
+ #hud header,#hud #progress{width:fit-content;border-radius:6px;background:#081b29b5;padding:4px 7px;line-height:1.25}
+ #hud #progress{justify-self:end}
+ #hud #toast,#hud #waypoint{margin-left:calc(2 * var(--step));max-width:calc(100% - 2 * var(--step))}
+ #hud #stats,#hud #prompt{margin-inline:calc(var(--pad) + 8px) calc(3 * var(--step));min-width:0;overflow-wrap:anywhere}
+ #hud #prompt kbd{margin-right:6px}
+}
+@media(pointer:coarse) and (max-width:559px) and (orientation:portrait){
+ #hud{padding-bottom:calc(var(--tb) + 2 * var(--step) + 5px)}
+ #hud #stats,#hud #prompt{margin-inline:0 var(--step)}
+ #caption{bottom:53%;max-width:calc(94vw - 120px);font-size:13px}
+}
+@media(max-height:480px){
+ #hud #toast,#hud #waypoint{font-size:12px}
+ #caption{bottom:52%;max-width:calc(94vw - 144px);font-size:13px}
+ #fishControls button,body.fishing #fishNotice:not(:empty){font-size:13px;padding:9px}
+}
+
+/* Same enamel and brass as the wayfinding. Preserve compact HUD geometry. */
+#district{background:linear-gradient(90deg,transparent,var(--ink) 17% 83%,transparent);color:var(--paper);line-height:1.55}
+#prompt,#toast:not(:empty){box-shadow:inset 3px 0 var(--gold),0 4px 14px #06131869;color:var(--paper)}
+#toast:not(:empty){box-shadow:inset 3px 0 var(--sea),0 4px 14px #06131869}
+#clock,#money,#counter,#score{font-variant-numeric:tabular-nums}
+#panel h2{display:flex;align-items:center;gap:10px}
+#panel h2:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d9b67870,transparent)}
+#panel button:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+@media(min-width:920px) and (min-height:561px) and (pointer:fine){
+ #hud header,#progress,#stats{isolation:isolate}
+ #hud header:before,#progress:before,#stats:before{content:"";position:absolute;inset:-7px -11px;z-index:-1;background:linear-gradient(105deg,#07182299,#0d202c65);border-radius:7px}
+ #stats:before{border-right:2px solid #79ded08c}
+ #progress:before{border-right:2px solid #ffd37c96}
+ #guide:not(:empty){background:#091b26ba;box-shadow:0 0 0 6px #091b26ba;border-radius:3px}
+}
+#mapPreview{display:block;margin:0 auto -22px;width:min(235px,100%);height:auto}
+#keyHelp .row{gap:10px;line-height:1.5;align-items:baseline}
+#keyHelp b{text-align:right}
+#dial{width:min(550px,94vh,96vw)}
+.slot{width:20%;height:16%;font-size:clamp(10px,2.1vh,13px)}
+.slot svg{width:clamp(28px,8vh,52px);height:auto}
+#dial em{max-width:34%;line-height:1.65;font-size:clamp(11px,2.3vh,15px)}
+#belt{position:fixed;z-index:2;bottom:max(24vh,135px);left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:4px;border:1px solid #b2d8cd55;border-radius:12px;background:linear-gradient(150deg,#0d2531eb,#08131ddd);box-shadow:0 4px 18px #0004;pointer-events:none;max-width:94vw;overflow-x:auto;scrollbar-width:none}
+#belt button{position:relative;display:grid;justify-items:center;align-content:center;flex:0 0 53px;min-height:46px;border-radius:8px;border:1px solid transparent;color:#e2f1eb;background:#bce6de0a;padding:0}
+#belt button[aria-pressed=true]{background:#ffda90;color:#142534;box-shadow:0 1px 6px #ffc26444;border-color:#fff0ca}
+#belt svg{fill:currentColor;width:36px;height:21px}
+#belt span{position:absolute;left:3px;top:1px;font:700 11px monospace}
+#belt small{font-size:11px;font-weight:bold}
+.sleeping #belt,.interacting #belt,.watching #belt,#wheel:not([hidden])~#belt,#overlay:not([hidden])~#belt{display:none}
+#wheel{z-index:48}
+@media(pointer:coarse){
+ #belt{pointer-events:auto;touch-action:pan-x;bottom:auto;top:calc(var(--tt) + 58px);left:calc(var(--tl) + 2 * var(--step));transform:none;max-width:calc(100vw - var(--tl) - var(--tr) - 2 * var(--step));padding:3px}
+ #belt button{touch-action:pan-x;flex-basis:44px;min-height:44px}
+ #belt span{display:none}
+ #belt button:active{border-color:var(--sea)}
+ #touch #aimTouch,#touch #reloadTouch{bottom:calc(2 * var(--step));right:var(--step)}
+ #touch #reloadTouch{right:calc(2 * var(--step))}
+ #touch #reelTouch{color:var(--sea);border-color:var(--sea)}
+ #hud #toast,#hud #waypoint{position:relative;left:auto;top:56px;transform:none}
+ body.fishing #touch>:not(#reelTouch):not(#secondary):not([data-key=KeyM]):not([data-key=KeyB]){display:none}
+ body.fishing #touch #secondary{position:fixed;bottom:auto;top:var(--tt);right:var(--tr);border-radius:14px}
+ body.fishing #touch #reelTouch{position:fixed;bottom:38%;right:var(--tr);color:var(--ink);background:#ffdf98;width:62px;height:62px}
+ body.fishing #touch #reelTouch:active{background:var(--sea)}
+ body.fishing #touch #reelTouch,body.fishing #touch #secondary{z-index:44}
+ body.fishing #touch [data-key=KeyE]{visibility:hidden}
+ body.fishing.chargingE #touch [data-key=KeyE]{display:block!important;visibility:visible;bottom:0}
+ body.fishing #belt{z-index:42}
+ body.fishing #touch [data-key=KeyM],body.fishing #touch [data-key=KeyB]{z-index:42}
+}
+@media(pointer:coarse) and (max-width:559px){
+ #belt{left:50%;transform:translateX(-50%);top:calc(var(--tt) + 72px);max-width:calc(100vw - var(--tl) - var(--tr))}
+ #touch [data-key=KeyM],#touch [data-key=KeyB]{top:134px}
+ #hud #toast,#hud #waypoint{top:70px}
+ #hud #stats,#hud #prompt{margin-inline:0}
+ #hud{padding-bottom:calc(var(--tb) + 3 * var(--step) + 4px)}
+}
+@media(pointer:coarse) and (max-height:450px) and (min-width:560px){
+ #belt{top:calc(var(--tt) + 56px)}
+ #hud #waypoint,#hud #toast{margin-left:calc(2 * var(--step));max-width:calc(100vw - 5 * var(--step) - var(--tr) - var(--tl));top:54px}
+}
+@media(pointer:fine) and (max-height:560px){#belt{bottom:112px}}
+@media(pointer:coarse) and (max-width:559px) and (max-height:540px){
+ #touch [data-key=KeyM],#touch [data-key=KeyB]{top:60px}
+ #belt{top:calc(60px + var(--tt));left:calc(var(--tl) + 2 * var(--step));transform:none;max-width:calc(100vw - var(--tl) - var(--tr) - 2 * var(--step))}
+ #hud{padding-bottom:calc(var(--tb) + 3 * var(--step))}
+}
+/* Keep the left edge clear for the catch meter. */
+@media(pointer:coarse) and (max-height:660px){
+ body.fishing #touch [data-key=KeyM],body.fishing #touch [data-key=KeyB]{top:0;left:124px;height:44px;width:44px}
+ body.fishing #touch [data-key=KeyB]{left:174px}
+ body.fishing #belt{left:calc(var(--tl) + 124px);top:calc(var(--tt) + 52px);transform:none;max-width:calc(100vw - var(--tl) - var(--tr) - 124px)}
+ body.fishing #fishControls #sellTouch{top:var(--tt);left:var(--tl)}
+ body.fishing #speech{top:35%!important}
+}
+ARCADE_CSS
+TV_CSS
+MATCH_CSS
+PACK_CSS
+FLIGHT_CSS
+</style>
+</head>
+<body>
+<canvas id="stage" tabindex="0"></canvas>
+
+<div id="edges"></div><div id="hurt"></div>
+FLIGHT_HTML
+<div id="hud">
+<header><div id="seal">丰<br>城</div><div><strong id="locationName">建设路夜市</strong><small id="clock">JIANSHE LU</small></div></header>
+<div id="progress"><div id="streetGoal">首购返现　<span id="score"></span></div><div id="portGoal" hidden><b id="portName">丰城港</b>　</div><div id="objective"></div><div id="heat" hidden></div><button id="nmOpen" hidden>真人对局 · U</button></div>
+<button id="nmMarker" hidden></button><div id="waypoint"></div><div id="toast"></div>
+<div id="radar"><canvas width="440" height="440" id="map"></canvas><div id="district"></div></div>
+<div id="prompt" hidden></div><div id="reticle" hidden></div><div id="incoming" hidden></div>
+<div id="guide"></div>
+<div id="speech" hidden><span id="rapport"></span><span id="speechName"></span>
+ <div id="words" aria-live="polite"></div><div id="reply"></div>
+ <div id="responses" hidden><button data-key="KeyQ">Q 道歉</button><button id="pushBack" data-key="KeyT">T 推搡</button></div>
+</div>
+<div id="stats"><div id="buffs"></div><div id="weapon"></div><div id="counter"></div><div id="money"></div><div id="hp"></div><div id="track"><div id="life"></div></div></div>
+</div>
+<div id="caption" hidden><b id="speaker"></b><span id="sentence"></span></div>
+<div id="arcade" role="dialog" aria-modal="true" aria-labelledby="playName" hidden>
+ <div id="playCard">
+  <div id="playBoard"></div>
+  <div id="playCopy">
+   <div id="playHead"><div><div id="playHost"></div><div id="playName"></div></div><button id="playExit" title="Esc / E">退出</button></div>
+   <div id="playBadge"></div><div id="playQuote"></div>
+   <p id="playRules"></p><div id="playStatus" role="status"></div><div id="playActions"></div>
+  </div>
+  <button id="playResume" hidden>已暂停 · 点此继续</button>
+ </div>
+</div>
+<div id="sheet" hidden>
+<section id="card">
+<div class="topline"><small id="tag"></small><strong id="balance"></strong><button id="dismiss" aria-label="关闭">×</button></div>
+<h1 id="shopTitle"></h1><strong id="handSlot"></strong><p id="lead" role="status"></p>
+<div id="packTabs"></div>
+<div id="bins">
+ <section id="bagBin"><strong id="bagTitle"></strong><div id="options"></div></section>
+ <section id="vaultBin"><strong id="vaultTitle"></strong><div id="locker"></div></section>
+</div>
+<div id="packActions"></div>
+<footer>数字键选择　·　E 或 Esc 返回</footer>
+</section></div>
+<div id="wheel" hidden><div id="dial"></div></div>
+<div id="overlay" hidden role="dialog" aria-label="夜市漫游菜单">
+<div id="panel">
+<section><div id="welcome"><h1>建设路夜市</h1><button id="resume">继续漫游<span class="keyOnly">　M</span></button></div>
+<button id="flightTrip">机库　召唤机甲 <small>海隼 07　<span class="keyOnly">I</span></small></button>
+<details id="festival"><summary><svg width="27" height="34" viewBox="0 0 32 40" aria-hidden="true">
+<defs><radialGradient id="ember"><stop stop-color="#ffca65"/><stop offset="1" stop-color="#db482d"/></radialGradient></defs>
+<path d="M16 0v40m-4-9h8M10 6h12M10 29h12" stroke="#ffd584" stroke-width="2"/>
+<ellipse cx="16" cy="17.5" rx="14" ry="11" fill="url(#ember)"/>
+<path d="M16 6v23M13 6Q3 17 13 29M19 6Q29 17 19 29" fill="none" stroke="#ffd798" opacity=".74"/></svg>全城点灯<span id="lanternStatus"></span></summary>
+<div id="lanternList"></div></details>
+<div id="trip"><strong id="tripTitle"></strong><p id="tripTip"></p>
+<button id="freeRoute" hidden></button>
+<button id="tasteRoute" hidden></button>
+<button id="wishRoute" hidden></button>
+<button id="tourRoute" aria-describedby="tourTicket"></button>
+<small id="tourTicket"></small></div>
+<details id="gameRoutes"><summary id="playSummary">夜市小游戏</summary>
+<small>点选导航 · 到青色菱形旁按 E 或点互动<br>胜场和印章随本次漫游保留</small><div id="playList"></div>
+</details>
+<details id="journal"><summary id="journalName">剑邑漫游册</summary>
+<div id="ticket"><svg viewBox="0 0 144 65" aria-hidden="true">
+<circle cx="102" cy="20" r="12" fill="#ffd28a"/>
+<path fill="#529b97" d="M0 49L39 23 52 32 70 19 114 43 144 25V65H0"/>
+<path fill="#183949" d="M0 26H18L22 11H38L42 26H57L67 37H49V50H89L94 15H103L108 50H144V65H0M90 15L98 8 107 15M11 37V50H37V37"/>
+<path stroke="#f2b574" stroke-width="2" d="M95 20H102M6 30H48M19 41V45M28 41V45M65 55H102M86 60H119"/></svg>
+<span>丰城 · 建设路<strong id="ticketTitle"></strong></span></div>
+<div id="pages"></div><div id="entries"></div>
+</details>
+<details id="keyHelp"><summary>操作帮助 · 键鼠 / 触控 / 地图图例</summary>
+<div class="row">菜单与周边地图 · 返回<b>M · Esc</b></div>
+<div class="row">港口 / 返街 / 返港导航<b>P</b></div>
+<div class="row">移动 · 奔跑 · 跳跃<b>WASD · Shift · 空格</b></div>
+<div class="row">转动视角<b>移动鼠标 / 方向键</b></div>
+<div class="row">锁定鼠标 · 释放<b>点击画面 / L · Esc</b></div>
+<div class="row">切换视角 · 回正视角 · 隐藏界面<b>V · Z · H</b></div>
+<div class="row">人物近景 · 跳舞<b>C · J</b></div>
+<div class="row">丰城港新车 · 青色车标<b>入口跑车 · 北仓越野 · 岸边观光</b></div>
+<div class="row">召唤机甲 · 确认 · 靠近上机<b>I · Enter · F</b></div>
+<div class="row">机甲升降 · 落地或涉水 · 起飞<b>空格 / C · E · 空格</b></div>
+<div class="row">机甲俯瞄 · 脉冲炮 · 中止航程<b>F · 左键 / J · X</b></div>
+<div class="row">借骑路人电动车 / 上下车<b>F</b></div>
+<div class="row">取出或收起滑板（滑板可开火）<b>K</b></div>
+<div class="row">互动 / 入座 / 起身 · 出店<b>E · F（兼容 X）</b></div>
+<div class="row">交谈 / 道歉 · 挑衅 / 推搡 · 背包<b>Q · T · B</b></div>
+<div class="row">小地图标记<b>绿门 · 灰色歇业 · 紫金故事 · 棕桌</b></div>
+<div class="row">驾驶 · 手刹入弯后松开反打 · 鸣笛<b>WASD · 空格 · G</b></div>
+<div class="row">切换天气 · 昼夜自动轮替 24×<b>N</b></div>
+<div class="row">治安交涉 / 消星<b>E 缴罚单 / 进店避风头</b></div>
+<div class="row">装备轮盘 · 快切<b>按住 Tab，松开确认 · 滚轮</b></div>
+<div class="row">徒手 · 随身枪械<b>1 · 2–7</b></div>
+<div class="row">弓 · 短棍 · 钓竿 · 手电<b>8 · 9 · 0 或 Y · 减号</b></div>
+<div class="row">机瞄 · 使用 · 换弹（背包可补弹）<b>右键 · 左键 · R</b></div>
+<div class="row">拉弓 / 临水抛竿<b>按住左键蓄力，松开放出</b></div>
+<div class="row">咬钩提竿 · 收线 · 结算全部出售<b>左键或 E · F · R</b></div>
+<small>钓鱼时按住上提，松开下沉，绿条跟随鱼标。切换装备会自动收线。金币靠近自动拾取。电视用 1–3 换台，E 起身。小游戏内按画面提示操作，Esc 返回。</small>
+<small>触屏可横滑装备栏并点选图标，点「轮换」切到下一件。按住瞄准，拖动画面转向。钓竿用「蓄力」抛竿，咬钩点「提竿」，点「收线」结束。菜单内可看地图和导航。</small>
+</details>
+<h2>街头挑战</h2>
+<div class="row">寻找并击破金星气球<b id="hits"></b></div>
+<div class="row">首购摊位 · 每 5 家返 ¥30<b id="eaten"></b></div>
+<div class="row">夜市人物故事见闻<b id="stories"></b></div>
+<div class="row">拾取掉落金币<b id="coins"></b></div>
+</section>
+<section><div id="travel"><button id="nmMenu">真人对局　U</button><button id="toHome">回家导航</button><button id="portDrive">港口导航　P</button><button id="fishTrip">装备钓竿<span class="keyOnly">　Y</span></button></div>
+<small class="homeTip">恶搞之家　客厅木梯通二楼，靠近枪墙、保险柜或工作台按 E 存取，B 打开背包。轮盘可切换随身装备。海景窗边按 E 降窗，面海按空格跳出，或按 0 展开超长竿，按住开火蓄力后松开。弓、棍、竿和手电常备，不占格。从客厅出发，茶几泡茶，电视左侧书架取书，沙发看电视。门边开关灯，卧室睡到清晨可恢复体力并存档。睡醒在床边，重进在客厅。钱包、背包与装备在本机自动保存，摊位首购进度也会保存。车票与故事仅限本次漫游。</small>
+<div id="fishLedger"><details><summary id="fishBook">海钓图鉴</summary><small id="fishHint"></small><div id="piers"></div><div id="species"></div></details><button id="fishSale">鱼篓为空</button></div>
+<h2>周边地图 · 选择目的地</h2><button id="islandRoute">群岛大桥 · 前往西礁岛</button><canvas id="mapPreview" width="440" height="440" aria-label="周边地图"></canvas><small class="osm">西礁岛街区 · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · <a id="osmData" download="key-west-odbl.json">地图数据</a></small><div id="places"></div>
+<div id="weatherPanel">
+<div class="row"><b id="skyMode" aria-live="polite"></b><span>昼夜 24×</span></div>
+<div id="skyChoices" role="group" aria-label="选择天气"></div>
+<div class="weatherActions"><button id="lockWeather">锁定天气</button><button id="autoWeather">恢复随机</button></div>
+</div>
+<h2>环境与显示</h2>
+<div class="slider"><label for="lookSpeed">视角灵敏度</label><input id="lookSpeed" type="range" min="0.35" max="2.4" step="0.05" value="1"><output id="lookValue" for="lookSpeed">1.00×</output></div>
+<div class="slider"><label for="voiceLevel">语音音量</label><input id="voiceLevel" type="range" min="0" max="100" step="1" value="85"><output id="voiceValue" for="voiceLevel">85%</output></div>
+<button id="quality">画质 · 自动</button> <button id="audio">声音 · 开</button> <button id="bgm" aria-pressed="true">氛围音乐 · 开</button> <button id="voiceToggle" aria-pressed="true">对白语音 · 开</button>
+<button id="full">全屏</button> <button id="reset">回到拱门并复位车辆</button>
+</section>
+</div></div>
+<div id="fishNotice"></div><div id="fishControls">
+ <button id="sellTouch" data-key="KeyR">全部出售</button>
+</div>
+<div id="belt" role="group" aria-label="随身装备" hidden></div>
+<div id="touch"><div id="pad"><div id="stick"></div></div>
+<button data-key="KeyM">菜单</button><button data-key="KeyB">背包</button>
+<button id="secondary" data-key="KeyF">上车</button><button data-key="KeyE">互动</button>
+<button data-key="KeyK">滑板</button><button data-key="Space">跳跃</button>
+<button id="reelTouch" data-key="Fire">攻击</button><button data-key="Next">轮换</button>
+<button id="aimTouch" data-key="Aim">瞄准</button><button id="reloadTouch" data-key="KeyR">换弹</button>
+<button id="extraTouch" data-key="KeyP" hidden>导航</button>
+</div>
+<div id="tvHud" hidden>
+ <div id="tvInfo" hidden role="status"></div>
+ <button id="tvUnlock" hidden>轻触开启声音</button>
+ <section id="homePanel" hidden aria-labelledby="panelName">
+  <header><small id="panelTag"></small><h2 id="panelName"></h2><b id="panelTotal"></b></header>
+  <div id="homeList"></div>
+  <p id="homeHint" role="status"></p>
+ </section>
+ <div id="homePage" role="status"><b id="homeTitle"></b><span id="homeCaption"></span></div>
+ <div id="tvRemote" role="group" aria-label="家居互动">
+  <button id="homeFruit" data-tv="KeyF">吃鲜橘</button>
+  <button id="homeAction" data-tv="Space"></button>
+  <button id="tvPower" data-tv="Power" title="电源 · 空格" aria-label="电源"><svg viewBox="0 0 24 24"><path d="M12 2v10M6.5 5.8a8.5 8.5 0 1 0 11 0"/></svg></button>
+  <div class="tvGroup">
+   <button data-tv="ArrowLeft" aria-label="上一台" title="上一台"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+   <div id="tvStation" aria-live="polite"><span id="tvNumber"></span><span id="tvName"></span></div>
+   <button data-tv="ArrowRight" aria-label="下一台" title="下一台"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <div class="tvGroup">
+   <button data-tv="ArrowDown" aria-label="降低音量" title="降低音量"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+   <div id="tvSound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="tvWaves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span id="tvValue"></span><span id="tvMeter"></span></div>
+   <button data-tv="ArrowUp" aria-label="提高音量" title="提高音量"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  </div>
+  <button data-tv="KeyE" id="tvExit"><svg viewBox="0 0 24 24"><path d="M11 4H4v16h7m-1-8h11m-5-5 5 5-5 5"/></svg><span id="tvStand">起身</span><kbd>E</kbd></button>
+ </div>
+ <div id="tvKeys">← → 换台　 ↑ ↓ 音量　 1–3 直选　 空格 电源　 拖动环视　 Z 回正</div>
+</div>
+MATCH_HTML
+<div id="load"><strong>建设路夜市</strong><span id="loading">正在载入丰城街区…</span><small class="osm">西礁岛街区 · © OpenStreetMap contributors · ODbL 1.0</small></div>
+<!-- Microsoft Rocketbox Male_Adult_10, MIT. Converted with rocketbox-threejs. -->
+<script type="application/octet-stream" id="heroModel">HERO_MODEL</script>
+<script type="application/octet-stream" id="heroAnimations">HERO_ANIMATIONS</script>
+<!-- Optional shared Rocketbox low-model pool. Empty in the legacy sample. -->
+<script type="application/json" id="crowdModels">CROWD_MODELS</script>
+<!-- Harbor scene CC0 by SphereX https://rkspherex.itch.io/low-poly-mini-maps-for-godot-4 -->
+<script type="application/json" id="fishModels">FISH_MODELS</script>
+<script type="application/octet-stream" id="portData">HARBOR_BINARY</script>
+<script type="application/json" id="portTerrain">HARBOR_COLLISION</script>
+<!-- ambientCG CC0 1.0 https://ambientcg.com/ Asphalt033 Concrete034 Plaster001 Wood051 MetalPlates013 -->
+<script type="application/octet-stream" id="streetScans">STREET_SCANS</script>
+<script type="application/octet-stream" id="asset">CITY_DATA</script>
+<script type="application/json" id="voices">SYSTEM_VOICES</script>
+<!-- MakeHuman CC0 hm08, shape targets, eyes, skin, hair and brows https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html -->
+<!-- CC0/MIT assets: Quaternius Universal Animation Library Standard https://quaternius.com/packs/universalanimationlibrary.html, Poly Haven Modern Evening Street https://polyhaven.com/a/modern_evening_street, Kenney Blaster Kit https://kenney.nl/assets/blaster-kit, Kenney Car Kit https://kenney.nl/assets/car-kit, and Mugen87/yuka (MIT) https://github.com/Mugen87/yuka -->
+<div id="sleepShade" hidden></div>
+<script>GAME_BUNDLE</script>
+</body></html>

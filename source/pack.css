@@ -1,0 +1,60 @@
+.slot.absent{opacity:.37}
+.slot.absent.active{opacity:.75}
+#handSlot,#packTabs,#packActions,#bagTitle,#vaultBin,.packing #card footer{display:none}
+#bins,#bagBin{display:contents}
+#sheet.packing{padding:8px;justify-content:center;background:linear-gradient(130deg,#0318218c,#080e1acc)}
+.packing #card{width:min(520px,96vw);height:min(660px,94vh);max-height:96vh;position:relative;border:1px solid #8bb6b44f;border-top:3px solid var(--sea);background:linear-gradient(155deg,#193645fa,#101e2bfa 54%,#101621fa);padding:18px 22px;box-shadow:0 18px 80px #00101bbb}
+.storing #card{width:min(900px,96vw)}
+.packing #tag{color:var(--sea);letter-spacing:1px}
+.packing #balance{font-size:13px;color:var(--gold)}
+.packing #card h1{font-size:23px;margin:4px 0}
+.packing #lead{font-size:13px;margin:1px 0 12px;color:#c0d1d8}
+.packing #handSlot{display:block;position:absolute;right:23px;top:57px;color:#93eddd;font-size:13px}
+.packing #packTabs,.packing #packActions{display:flex;gap:5px;align-items:center}
+#packTabs button,#packActions button{background:#ffffff09;color:#c4d0d4;border-radius:6px;font-weight:bold;min-height:38px;font-size:14px}
+#packTabs button{flex:1}
+#packActions{margin-top:12px}
+#packActions button{background:#263741;padding:5px 16px}
+#packTabs .chosen,#packActions .chosen{background:#8ce5d2;color:#12333b}
+#packActions .danger{background:#a14136;color:#fff8ed}
+.packing #bins{display:flex;gap:16px;min-height:0;flex:1}
+.packing #bagBin,.storing #vaultBin{display:flex;flex-flow:column;min-width:0;flex:1}
+.packing #bagTitle,.storing #vaultTitle{display:block;padding:13px 1px 10px;font-size:14px;color:#d8efe9}
+.storing #vaultTitle,.packing #bins .full{color:var(--gold)}
+.packing #options,#locker{overflow:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#64757e transparent}
+.packing #bins button{display:flex;align-items:center;text-align:left;font-weight:600;gap:10px;border:1px solid #b9f4ff0d;width:100%;padding:10px 12px;margin:0 0 6px;background:#ffffff09;border-radius:8px}
+.packing #bins button.ready{background:#1c4648;color:#a9ffe9}
+.packing #bins button:hover,.packing #bins button:focus-visible,#packTabs button:hover,#packActions button:hover{border-color:#ffdc9a;filter:brightness(1.24)}
+#bins i{color:var(--sea);display:grid;place-items:center;width:46px;height:36px}
+#bins i svg{height:27px}
+#bins i svg:not([fill]){fill:currentColor;width:46px}
+.packing #bins b{margin-left:auto;color:var(--gold);white-space:nowrap;font-size:13px}
+.packing #bins small{font-size:12px;color:#b6c7ce;display:block;margin-top:3px;font-weight:400}
+.emptyBin{padding:18px 5px;color:#a2b9c2;text-align:center;font-size:13px}
+@media(max-width:780px),(max-height:530px){
+ .packing #card{padding:8px 11px;height:96vh}
+ .packing #card h1{font-size:17px;margin:0}
+ .packing #tag,.packing #balance,.packing #lead,.packing #handSlot{font-size:12px}
+ .packing #lead{margin:4px 0 6px}
+ .packing #handSlot{top:41px;right:15px}
+ .packing #bins{gap:7px}
+ .packing #bins button{padding:7px;gap:7px;font-size:13px}
+ .packing #bins b,.packing #bins small{font-size:11px}
+ .packing #bagTitle,.storing #vaultTitle{padding:6px 0;font-size:12px}
+ #packActions{margin-top:5px}
+ #packTabs button,#packActions button{font-size:12px;min-height:33px;padding:4px}
+ #packActions button{padding:4px 10px;flex:auto}
+ .storing #bins i{display:none}
+}
+@media(max-width:565px){
+ .storing #bins button{display:block;position:relative}
+ .storing #bins b{display:block;text-align:right;margin-top:4px}
+ .packing #balance{font-size:11px}
+ .packing #dismiss{margin-left:5px}
+}
+@media(max-height:380px){
+ .packing #card h1{display:none}
+ .packing #handSlot{position:static;font-size:11px}
+ .packing #lead{margin:1px 0 3px}
+ .packing #dismiss{width:26px;height:26px}
+}

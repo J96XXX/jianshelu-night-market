@@ -1,0 +1,30 @@
+snap('v2start')
+assert page.evaluate("""async()=>{
+ const clips=Object.values(JSON.parse(document.querySelector('#voices').textContent))
+ const ctx=new AudioContext()
+ for(const mp3 of clips){
+   const buffer=await ctx.decodeAudioData(Uint8Array.from(atob(mp3),c=>c.charCodeAt(0)).buffer)
+   if(buffer.duration<.35||!buffer.getChannelData(0).some(v=>Math.abs(v)>.03))return false
+ }
+ await ctx.close()
+ return clips.length===76
+}""")
+print('76 voice clips decode and have signal',flush=True)
+press('e')
+assert page.locator('#sheet').is_visible()
+snap('chat')
+assert '阿斌' in page.locator('#shopTitle').inner_text()
+press('1')
+snap('answer')
+assert '煎饼' in page.locator('#waypoint').inner_text()
+page.mouse.move(620,390)
+page.mouse.move(800,390,steps=6)
+snap('look')
+assert '↖' in page.locator('#waypoint').inner_text()
+press('m')
+snap('pause')
+press('m')
+press('b')
+snap('inventory')
+press('b')
+fps()

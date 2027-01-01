@@ -1,0 +1,41 @@
+"""Run on the shipped HTML via python -X utf8 play.py port_release.py."""
+assert page.evaluate("typeof window.sim === 'undefined'")
+from coast_walk import bend,walk,return_street
+press('p')
+page.wait_for_function("document.getElementById('waypoint').textContent.includes('丰城港')")
+assert page.locator('#locationName').inner_text()=='建设路夜市'
+assert '轿跑' not in page.locator('#weapon').inner_text()
+bend(page)
+walk(page,'d',"document.getElementById('locationName').textContent==='丰城港'")
+page.wait_for_function("!document.getElementById('toast').textContent")
+snap('port-shipped',130)
+fps()
+press('m')
+assert '中央栈桥' in page.locator('#places').inner_text()
+page.get_by_role('button',name='中央栈桥',exact=False).click()
+page.wait_for_function("document.getElementById('waypoint').textContent.includes('中央栈桥')")
+press('n')
+page.wait_for_timeout(950)
+press('n')
+page.wait_for_timeout(3200)
+snap('port-dusk',350)
+press('m')
+page.locator('#portDrive').click()
+page.wait_for_timeout(120)
+for width,height in [(1366,768),(1024,640),(720,500),(390,844)]:
+    page.set_viewport_size(dict(width=width,height=height))
+    assert page.evaluate("""()=>{
+        const toast=document.querySelector('#toast').getBoundingClientRect()
+        return ['#waypoint','#progress','header'].every(q=>{
+            const r=document.querySelector(q).getBoundingClientRect()
+            return r.bottom<=toast.top || r.top>=toast.bottom || r.right<=toast.left || r.left>=toast.right
+        })
+    }"""),(width,height)
+page.set_viewport_size(dict(width=1366,height=768))
+print('Return navigation and toast at 4 viewport sizes OK',flush=True)
+return_street(page)
+page.wait_for_function("document.getElementById('locationName').textContent==='建设路夜市'")
+assert '轿跑' not in page.locator('#weapon').inner_text()
+assert page.locator('#streetGoal').is_visible()
+assert page.locator('#portGoal').is_hidden()
+print('RELEASE PORT PASS',flush=True)

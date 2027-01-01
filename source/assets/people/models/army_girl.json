@@ -1,0 +1,27 @@
+{
+  "inputBytes": 690928,
+  "sourceSHA256": "bf1524fe824e38be9c60e31d7efab3aa37c0f98298c7fba32fb58f8218009a69",
+  "referenceSHA256": "d8486971b1cd0929a2345bc0428924f6981cd89fea189b88f0d984a4d8c59325",
+  "sourcePoints": 4705,
+  "sourceTriangles": 8948,
+  "triangles": 6300,
+  "materialTriangles": [
+    1694,
+    1742,
+    484,
+    106,
+    2010,
+    264
+  ],
+  "points": 3381,
+  "vertices": 4291,
+  "joints": 77,
+  "maxInfluences": 7,
+  "keptAboveFour": 164,
+  "maxWeightError": 2.9790546918206928e-08,
+  "maxSumError": 4.470348358154297e-08,
+  "glbBytes": 384560,
+  "glbSHA256": "46dd391109290a7253734ac7c6338ebbe7ad00fb59ddb546d0b4dfe2312667e8",
+  "gzipBytes": 134032,
+  "gzipSHA256": "7b334e055460c05dfdfa11764a3d503b6dfa84840bac268ae119a95fe479709d"
+}

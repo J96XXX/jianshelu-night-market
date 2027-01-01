@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.pyc
+motion.json
+
+# Local build, verification and capture scratch space
+.stage[0-9]*/
+.audit[0-9]*/
+.final-night/
+.mecha/
+logs/
+air_qa_*.mjs

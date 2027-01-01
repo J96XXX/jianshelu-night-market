@@ -1,0 +1,123 @@
+// Integrated acceptance: exercise the built HTML through real DOM callbacks
+// with the existing game_smoke renderer and clock. Positions use the debug hook.
+import assert from 'node:assert/strict'
+export function lanternCheck({get,step,sim,store}){
+ const {state,world,move,press,release}=sim
+ const f=state.festival
+ const tap=k=>{press(k);release(k)}
+ const book=get('festival'),box=get('lanternList')
+ const menu=()=>{tap('KeyM');assert.equal(get('overlay').hidden,false)}
+ const select=i=>box.firstChild.children[i].click()
+ const find=text=>{
+   const el=box.children.find(e=>e.textContent.includes(text))
+   assert.ok(el,text+' missing '+box.children.map(e=>e.textContent))
+   return el
+ }
+ const snap=label=>console.log(label,JSON.stringify({wallet:state.money,lights:f.count(),label:get('lanternStatus').textContent,orders:state.journal.cash.courier||0,goal:get('objective').textContent,waypoint:get('waypoint').textContent}))
+ step(32)
+ menu()
+ assert.equal(box.children.length,0)
+ book.open=true
+ book.ontoggle()
+ find('拱门').click();step(60)
+ assert.equal(f.tracking,0)
+ menu();find('取消目标追踪').click();get('resume').click();step(50)
+ assert.equal(f.tracking,-1)
+ assert.equal(get('waypoint').textContent,'')
+ menu();find('拱门').click();step(60)
+ menu();get('places').firstChild.click();step(50)
+ assert.equal(f.tracking,-1)
+ menu();find('拱门').click();step(60)
+ assert.match(get('waypoint').textContent,/花拱门/)
+ move(0,42,0);step(80);step(80)
+ assert.ok(f.done(0))
+ menu();select(1)
+ find('短途').click();step(35)
+ const job=f.job
+ assert.ok(job&&job.until==null)
+ const s=job.s
+ snap('pickup')
+ assert.ok(get('objective').textContent.includes(s.name))
+ move(1.75*Math.sign(s.x),s.z,Math.sign(s.x)*Math.PI/2)
+ step(70);tap('KeyE')
+ const opts=()=>get('options').children
+ if(get('shopTitle').textContent!==s.name)opts().find(o=>o.children[1].textContent.includes(s.name)).click()
+ assert.equal(get('shopTitle').textContent,s.name)
+ assert.match(get('lead').textContent,/任选一份开表/)
+ opts()[0].click();step(70)
+ assert.ok(job.until>state.time)
+ const old=state.money,time=job.until-state.time
+ snap('en route')
+ assert.ok(f.done(1))
+ menu();step(11000)
+ assert.equal(job.until-state.time,time,'paused timer moved')
+ find('继续导航').click();step(45)
+ move(job.drop.x,job.drop.z,0)
+ step(70);step(70)
+ assert.equal(f.job,null)
+ assert.equal(state.money,old+job.base+job.tip)
+ assert.equal(f.chain,1)
+ step(90)
+ assert.equal(state.money,old+job.base+job.tip)
+ move(0,-48.45,0);step(90);step(90)
+ assert.ok(f.done(3))
+ menu()
+ assert.ok(find('上单').textContent.includes('净额'))
+ assert.ok(find('领取灯会奖'))
+ select(0)
+ const cash=state.money
+ const claim=find('领取灯会奖')
+ claim.click()
+ claim.click()
+ assert.equal(state.money,cash+6)
+ select(2)
+ const clasp=find('拾金扣')
+ const {loot}=sim
+ const {x,z}=state.player
+ // At 2.5 m an unmoving coin should stay put until the clasp is equipped.
+ loot.clear()
+ loot.drop(x+2.5,z,1,4)
+ const coin=state.coins[0]
+ Object.assign(coin,{age:1,vx:0,vz:0})
+ loot.update(1/60,state)
+ assert.equal(coin.x,x+2.5)
+ clasp.click();clasp.click()
+ assert.equal(state.money,cash+6-18)
+ assert.equal(f.data.gear,1)
+ loot.update(1/60,state)
+ assert.ok(coin.x<x+2.5)
+ console.log('new pickup radius, x displacement at 2.5 m',x+2.5-coin.x)
+ loot.clear()
+ const saved=JSON.parse(store.get('jl.harbor.inventory'))
+ assert.equal(saved.money,state.money)
+ assert.equal(saved.lanterns.claimed,1)
+ snap('claimed and equipped')
+ select(0)
+ box.children.find(e=>e.children.some(c=>c.textContent.includes('海风'))).children[2].click()
+ find('白塔').click();step(60)
+ assert.match(get('waypoint').textContent,/白塔/)
+ move(f.tower.x,f.tower.z,0);step(80);step(80)
+ assert.ok(f.done(8))
+ for(let n=0;n<20;n++)step(80)
+ assert.ok(JSON.parse(store.get('jl.harbor.inventory')).lanterns.mask&256)
+ snap('tower')
+ menu()
+ box.children.find(e=>e.children.some(c=>c.textContent.includes('对局'))).children[3].click()
+ find('独木桥').click()
+ assert.equal(get('nightMatch').hidden,false)
+ assert.match(get('nmGoal').textContent,/过桥/)
+ get('nmSolo').click()
+ for(let i=0;i<42;i++)step(100)
+ const pads=get('nmPads').querySelectorAll()
+ const pad=k=>pads.find(e=>e.dataset.move===k)
+ for(const [k,pointerId] of [['back',21],['push',22]])pad(k).onpointerdown({pointerId,preventDefault(){}})
+ // Both fingers lift before the first simulation step.
+ for(const [k,pointerId] of [['push',22],['back',21]])pad(k).onpointerup({pointerId})
+ step(6);step(14)
+ assert.match(get('nmAnnounce').textContent,/架招/)
+ console.log('touch guard',get('nmAnnounce').textContent,pad('push').textContent)
+ for(const [k,pointerId] of [['push',22],['back',21]])pad(k).onpointerup({pointerId})
+ get('nmExit').click()
+ assert.equal(get('nightMatch').hidden,true)
+ console.log('Lantern integrated route, merchant, paused delivery, payment, reload fields, tower, match and touch OK')
+}

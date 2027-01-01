@@ -1,0 +1,81 @@
+<div id="nightMatch" hidden role="dialog" aria-label="夜市对局">
+  <div id="nmLayer" hidden>
+    <div id="nmRead"><b id="nmTitle"></b><span id="nmRule"></span></div>
+    <div id="nmStat"></div>
+    <div id="nmTags"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div id="nmAnnounce" role="status"></div>
+    <div id="nmPads">
+      <div><button data-move="left">◀</button><button data-move="right">▶</button></div>
+      <div><button data-move="back">▼</button><button data-move="up">▲</button><button data-move="push">推</button></div>
+    </div>
+  </div>
+  <section id="nmLobby">
+    <div class="nmHeading"><span>丰<br>城</span><div><small>建设路夜市　 /　 好友挑战</small><h1>街头对局</h1></div><b id="nmCount">单人 / 2–4 人</b></div>
+    <div id="nmGames">
+      <button data-kind="bomb">
+        <svg viewBox="0 0 164 82" aria-hidden="true">
+          <path d="M42 34V61C42 78 119 78 119 61V34" fill="#b43832" stroke="#ffb65e" stroke-width="2"/>
+          <ellipse cx="80" cy="34" rx="39" ry="12" fill="#ffdf99" stroke="#8a292b" stroke-width="4"/>
+          <path d="M43 54Q80 71 117 54" stroke="#ffcc76" stroke-width="4" stroke-dasharray="3 5" fill="none"/>
+          <path d="M29 8L68 33M108 4L79 31" stroke="#ff8450" stroke-linecap="round" stroke-width="5"/>
+          <circle cx="115" cy="47" r="19" fill="#132332" stroke="#f8714e" stroke-width="2"/>
+          <path d="M103 42Q105 37 112 36 M122 30Q129 16 140 23" fill="none" stroke="#ffd38f" stroke-width="3"/>
+          <path d="M145 11V31M134 21H156" stroke="#ffe482" stroke-width="3"/>
+        </svg>
+        <small>01　步行广场</small><strong>击鼓传炸弹</strong>
+      </button>
+      <button data-kind="bridge">
+        <svg viewBox="0 0 164 82" aria-hidden="true">
+          <path d="M10 52H154M2 66H30M123 63H158M4 73H20M105 76H140" stroke="#72dac5" stroke-width="2"/>
+          <path d="M36 80L69 17H94L127 80" fill="#d08246" stroke="#ffcd89" stroke-width="3"/>
+          <path d="M66 24H97M61 32H101M56 42H106M49 54H113M41 69H121" stroke="#764229" stroke-width="3"/>
+          <path d="M29 40V78M134 40V78M56 18V43M106 18V43" stroke="#bc623a" stroke-width="7"/>
+          <g stroke="#ffda72" stroke-width="4" fill="#dd8329"><circle cx="83" cy="46" r="12"/><circle cx="70" cy="18" r="7"/></g>
+          <path d="M83 40V52" stroke="#ffe682" stroke-width="4"/>
+        </svg>
+        <small>02　中央栈桥</small><strong>贪婪独木桥</strong>
+      </button>
+      <button data-kind="cars">
+        <svg viewBox="0 0 164 82" aria-hidden="true">
+          <g transform="rotate(-14 83 44)">
+            <path d="M13 66H151M12 39H34M4 50H30" stroke="#e78154" stroke-width="3"/>
+            <path d="M38 52L46 23L58 17H109L119 26L125 58H38Z" fill="#ffb334"/>
+            <path d="M53 25H111L116 38H48Z" fill="#224259"/>
+            <path d="M46 51V61M117 51V61" stroke="#162531" stroke-width="13"/>
+            <path d="M43 45H60M102 45H120" stroke="#fff4c9" stroke-width="7"/>
+            <path d="M65 46H96M73 53H89" stroke="#782f28" stroke-width="4"/>
+          </g>
+        </svg>
+        <small>03　望江巷坡道</small><strong>躲避滚落汽车</strong>
+      </button>
+    </div>
+    <div id="nmInfo"><b id="nmGoal"></b><span id="nmKeys"></span></div>
+    <div id="nmOffline">
+      <div class="nmRow"><button class="nmPrimary" id="nmSolo">单人开局</button><button id="nmCreate">创建房间</button>
+        <div id="nmJoinRow"><input id="nmCode" maxlength="16" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="6 位房间码" aria-label="房间码"><button id="nmJoin">加入</button></div>
+      </div>
+      <details id="nmConfig"><summary>联机中继设置</summary><input id="nmEndpoint" aria-label="中继地址" spellcheck="false" placeholder="wss://minigames-relay.example.invalid"><small>填写同一个已部署的 wss 地址。未配置可直接单人开局。</small></details>
+    </div>
+    <div class="nmRow" id="nmRoom" hidden><b id="nmRoomNo"></b><button id="nmCopy">复制房号</button><span id="nmPeople"></span><button class="nmPrimary" id="nmGo">房主开局</button><button id="nmLeave">离开</button></div>
+    <div id="nmSeats" hidden aria-label="房内座位"></div>
+    <div id="nmNotice" role="status"></div>
+  </section>
+  <section id="nmResult" hidden>
+    <small id="nmFinishTitle"></small><h1 id="nmRank"></h1>
+    <div id="nmSeries" hidden></div><div id="nmBoard"></div><div id="nmVotes" hidden></div><p id="nmPrize"></p>
+    <div class="nmRow"><button id="nmRematch" hidden>约再战</button><button class="nmPrimary" id="nmAgain">再来一局</button><button id="nmReturn">返回大厅</button></div>
+  </section>
+  <div id="nmLink" hidden role="status"></div>
+  <div id="nmSocial" hidden>
+    <div id="nmLog" aria-live="polite"></div>
+    <div id="nmTalk" hidden>
+      <div id="nmHistory" tabindex="0" aria-label="本房最近消息"></div>
+      <div class="nmQuick"><button id="nmCall"></button><button id="nmReply">收到！</button><button id="nmGood">好身手！</button></div>
+      <div class="nmFaces"><button data-face="hi" aria-label="挥手">👋</button><button data-face="cheer" aria-label="鼓掌">👏</button><button data-face="laugh" aria-label="大笑">😄</button><button data-face="wow" aria-label="惊讶">😮</button><button data-face="gg" aria-label="握手">🤝</button><button data-face="sad" aria-label="难过">😢</button></div>
+      <div class="nmRow"><input id="nmText" autocomplete="off" maxlength="80" placeholder="同房消息" aria-label="同房消息"><button id="nmSend">发送</button></div>
+      <small id="nmHint" role="status"></small>
+    </div>
+    <button id="nmChat" aria-controls="nmTalk" aria-expanded="false">聊天 / 表情</button>
+  </div>
+  <button id="nmExit">退出　×</button>
+</div>

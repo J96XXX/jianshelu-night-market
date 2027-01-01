@@ -1,0 +1,90 @@
+#panel #flightTrip{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0 0 12px;min-height:52px;background:linear-gradient(110deg,#1a5162,#17374f);border:1px solid #6ad4ea87;color:#e1faff;padding:10px 14px;text-align:left;font-weight:700}
+#flightTrip small{color:#ffdb9a;font-weight:normal}
+.inAir #edges,.inAir #hurt,.inAir #hud,.inAir #caption,.inAir #belt,.inAir #touch>:not(#pad){display:none!important}
+.inAir #stage{cursor:default}
+#airHud{position:fixed;inset:0;z-index:3;pointer-events:none;letter-spacing:.07em;text-shadow:0 1px 4px #00152f,0 1px 10px #001321;font:600 14px system-ui;color:#e8ffff;font-variant-numeric:tabular-nums}
+#airHud button,#airPause button{pointer-events:auto;border-radius:7px;background:#081e35c9;border:1px solid #9de9f575;touch-action:none;padding:9px 13px}
+#airHud button:active,#airPause button:hover{background:#116c7a}
+#airRoute,#airUnit,#airControls{position:absolute;top:max(5%,env(safe-area-inset-top))}
+#airUnit{left:4%;border-left:3px solid #ffad48;padding-left:11px}
+#airUnit b{font:italic 900 16px Arial;letter-spacing:.19em}
+#airUnit small,#airRoute small{display:block;font-size:11px;letter-spacing:.23em;color:#94f4fa;margin-top:4px}
+#airRoute{left:50%;transform:translateX(-50%);width:clamp(134px,21vw,260px);text-align:center}
+#airHud #airGoal{padding:6px 7px;font:inherit;letter-spacing:.09em;color:#e2fcff;border-radius:15px}
+#airHud #airGoal:active{background:#1b7284}
+@media(pointer:coarse){#airHud #airGoal{min-height:44px}}
+#airRange{color:#ffdb96;margin-left:9px}
+#airRoute div{background:#a3dae659;height:2px;box-shadow:0 1px 4px #041f3e;margin-top:8px}
+#airTrack{display:block;height:100%;background:#93fcff;transform-origin:left;box-shadow:0 0 8px #abfaff}
+#airControls{right:4%;display:flex;gap:7px}
+#airCompass{margin:12px auto 0;width:36px;height:36px;display:grid;place-items:center;border:1px solid #9ffaff88;border-radius:50%;background:#03173461}
+#airNeedle{width:18px;height:18px;clip-path:polygon(50% 0,96% 94%,50% 70%,4% 94%);background:#ffe1a4}
+.airRead{position:absolute;top:46%;font:700 12px monospace;letter-spacing:.15em;border-top:1px solid #b4ecff8f;padding-top:5px;color:#c5f9ff}
+.airRead strong{display:block;font:italic 700 clamp(20px,3.2vw,38px)/1.2 Arial;color:white;letter-spacing:.02em}
+#airVelocity{left:6%}#airHeight{right:6%;text-align:right}
+#airHelp{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);width:max-content;max-width:93%;line-height:1.9;font-size:13px;text-align:center;color:#cbeafa}
+#airHelp b{color:white}
+#airButtons{display:none}
+#airPause{position:fixed;inset:0;display:grid;place-content:center;background:#041526ad;text-align:center;gap:14px;z-index:7}
+#airPause b{letter-spacing:4px}
+#airPause button{min-height:46px}
+@media(pointer:coarse){
+ #airHelp{display:none}
+ #airButtons{position:absolute;right:var(--tr);bottom:var(--tb);display:grid;grid-template-columns:repeat(2,var(--key));gap:7px}
+ #airHud #airButtons button{height:var(--key);padding:0;font-size:14px;border-radius:50%}
+ #airHud #airButtons #airGuide{color:#ffda8b}
+ #airHud #airButtons #airBoost{background:#1a6b7bcc}
+ #airHud #airButtons #airBoost:active{background:#fe8b19}
+}
+@media(max-width:570px){
+ #airUnit{padding-left:5px;left:3%}#airUnit b{font-size:11px}#airUnit small{font-size:10px;letter-spacing:.05em}
+ #airHud #airControls button{padding:0;min-height:44px;width:44px;font-size:12px}
+ #airControls{gap:3px;right:2%}
+ #airRoute{width:122px;font-size:12px}
+ #airHud #airGoal{padding:5px 2px;letter-spacing:0}#airRange{margin-left:4px}
+ .airRead{top:34%}
+}
+@media(max-height:450px){.airRead{top:30%;font-size:10px}.airRead strong{font-size:22px}#airCompass{width:26px;height:26px;margin-top:6px}}
+#airSite,#airBoard,#airWalk{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 13px system-ui;color:#acffff;letter-spacing:.06em;text-shadow:0 1px 4px #00152f;background:#041d32ce;padding:7px 12px;border-radius:8px}
+#airSite{bottom:calc(6% + 52px)}
+#airSite:empty{display:none}
+#airBoard,#airWalk button{border:1px solid #71f1ff99;min-height:44px;touch-action:none;color:#fff}
+#airWalk{top:max(4%,env(safe-area-inset-top));display:flex;align-items:center;gap:8px}
+#airWalk button{background:#175467;padding:8px;border-radius:6px}
+#airBoard{top:65%;background:#0e5162e8;z-index:2}
+.airWalk #airBoard{top:auto;bottom:15%}
+body.interacting #airBoard,body.watching #airBoard,body:has(#overlay:not([hidden]),#wheel:not([hidden])) :is(#airBoard,#airIncoming){display:none}
+#airHud #airAim{display:none}
+#airSight{position:absolute;width:23px;height:23px;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 1.5px,transparent 2px);border:1px solid #afffff;border-radius:50%;box-shadow:0 0 4px #006076,inset 0 0 4px #006076}
+#airHit{position:absolute;top:30px;left:50%;transform:translateX(-50%);color:#ffce84;white-space:nowrap}
+#airSight.hit{border:2px solid #ffbb51;box-shadow:0 0 12px #ff7632}
+@media(pointer:coarse){
+ #airHud #airAim{display:block;position:absolute;bottom:var(--tb);right:calc(var(--tr) + var(--step) * 2);height:var(--key);width:var(--key);border-radius:50%;padding:0}
+ #airHud #airButtons #airFire{background:#99451cde;border-color:#ffc97b}
+ #airHud #airButtons #airLand{background:#146464dd}
+ #airSite{bottom:calc(var(--tb) + 3 * var(--step));font-size:12px}
+ #airBoard{top:47%}
+ .airWalk #airBoard{top:auto;bottom:26%}
+}
+@media(pointer:coarse) and (max-height:500px){
+ #airSite{bottom:var(--tb);max-width:calc(100vw - 7 * var(--step));white-space:normal;text-align:center;padding:4px}
+ #airHeight{top:23%}
+ .airWalk #airBoard{bottom:var(--tb)}
+}
+#airHangar{position:fixed;inset:0;background:#031226c9;display:grid;place-items:center;z-index:18;color:#ebfdff;overflow:auto;overscroll-behavior:contain}
+#airHangar section{width:min(430px,93vw);padding:clamp(14px,4vw,26px);border-radius:15px;border:1px solid #5c9fae;background:linear-gradient(155deg,#123c50,#081e32 72%)}
+#airHangar header{display:flex;align-items:center;justify-content:space-between;color:#8ddce2;letter-spacing:.16em}
+#airHangar h2{margin:0 0 14px;font-size:21px;letter-spacing:.1em}
+#airHangar button,#airIncoming{border:1px solid #5694a1;border-radius:8px;background:#0d2f42;color:inherit;font-weight:600;min-height:44px;padding:8px 12px;touch-action:manipulation}
+#airHangar p{font-size:13px;color:#bbd7de;margin:13px 0}
+#airHangar #airDispatch{color:#ffdb9a}
+.airSlots{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:8px}
+.airSlots svg{width:100%;height:clamp(42px,12vh,80px);display:block}
+#airHangar [aria-pressed=true]{border-color:#94f4fa;background:linear-gradient(30deg,#184559,#206c77);box-shadow:inset 0 -3px #7ce9ef}
+#airHangar button:disabled{opacity:.48}
+#airHangar #airCall{background:#96f2ee;color:#09273c;width:100%}
+#airIncoming{z-index:4;position:fixed;left:50%;transform:translateX(-50%);top:47%;color:#ffdb9a}
+#airHud #airButtons #airLower,#airHud #airButtons #airRise{font-size:12px;white-space:normal;line-height:1.12}
+@media(max-height:430px){#airHangar section{padding:12px 18px}#airHangar h2{margin:-32px 0 14px;text-align:center;font-size:16px}#airHangar p{margin:7px 0}}
+
+@media(max-width:440px){#airWalk{padding:4px;gap:3px;font-size:11px;letter-spacing:0}#airWalk button{padding:5px;min-width:44px}}

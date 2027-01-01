@@ -1,0 +1,38 @@
+<div id="airHud" hidden>
+ <div id="airUnit"><b>HF / 07</b><small>海 隼　·　丰 城</small></div>
+ <div id="airRoute"><button id="airGoal" data-key="KeyR" aria-label="切换降落点" title="切换降落点 (R)"></button><span id="airRange"></span><div><i id="airTrack"></i></div>
+  <small id="airMode"></small><span id="airCompass"><i id="airNeedle"></i></span></div>
+ <div id="airControls"><button data-key="KeyV">视角</button><button data-key="KeyM">暂停</button></div>
+ <div class="airRead" id="airVelocity"><strong id="airSpeed"></strong>KM/H</div>
+ <div class="airRead" id="airHeight"><strong id="airAlt"></strong>ALT · M</div>
+ <div id="airSite"></div>
+ <div id="airHelp"><b>W / S</b> 推进制动　<b>A D</b> 转向　<b>空格 / C</b> 升降　<b>Shift</b> 加力　<b>V</b> 视角　<b>H</b> 隐藏仪表<br>
+ <b>E</b> 降落 / 涉水 / 复飞　<b>R</b> 换目标　<b>Q</b> 领航 / 手动　<b>左键 / J</b> 脉冲炮　<b>F</b> 俯瞄</div>
+ <div id="airSight" hidden><span id="airHit"></span></div>
+ <div id="airButtons"><button data-key="KeyE" id="airLand">降落</button><button data-key="Fire" id="airFire">开火</button>
+ <button data-key="KeyQ" id="airGuide">领航</button><button id="airRise" data-key="Space">上升</button>
+ <button data-key="ShiftLeft" id="airBoost">加力</button><button id="airLower" data-key="KeyC">下降</button></div>
+ <button id="airAim" data-key="KeyF">俯瞄</button>
+</div>
+<div id="airWalk" hidden><b id="airWalkLabel"></b><button data-key="KeyI">召唤</button><button data-key="KeyV">视角</button><button data-key="KeyM">暂停</button></div>
+<button id="airBoard" hidden data-key="KeyF">上机</button>
+<div id="airPause" hidden><b>海隼 07 · 暂停</b><button id="airContinue">继续</button><button id="airExit">中止航程，返回原处</button></div>
+<div id="airHangar" hidden role="dialog" aria-modal="true" aria-labelledby="airTitle">
+ <section>
+  <header><small>丰城港　/　机库 01</small><button id="airClose" aria-label="取消召唤">关闭</button></header>
+  <h2 id="airTitle">选择机甲</h2>
+  <div class="airSlots">
+   <button id="airUnit07" aria-pressed="true"><svg viewBox="0 0 160 80" aria-hidden="true">
+    <path fill="#86c4cd" d="M4 9 64 27 57 44 9 21ZM156 9 96 27 103 44 151 21Z"/>
+    <path fill="#ffe1a4" d="M2 7 16 11 18 25 7 21ZM158 7 144 11 142 25 153 21Z"/>
+    <path fill="#d8f7ff" d="M42 34 69 26 75 9 85 9 91 26 118 34 102 61 91 48 93 74 81 62 79 62 67 74 69 48 58 61Z"/>
+    <path fill="#11465f" d="M63 32 97 32 80 52ZM71 17 89 17 86 23 74 23Z"/>
+    <path fill="#ffad48" d="M74 32H86L80 49Z"/></svg>海隼 07</button>
+   <button disabled>02<br>未解锁</button><button disabled>03<br>未解锁</button>
+  </div>
+  <p>低空巡航　·　双浮筒涉水　·　双臂脉冲炮</p>
+  <p id="airDispatch" role="status">抵达后靠近，按 F 或点「上机」</p>
+  <button id="airCall">召回海隼 07 <small class="keyOnly">　Enter</small></button>
+ </section>
+</div>
+<button id="airIncoming" hidden data-key="KeyX">海隼进场中 · 取消</button>
