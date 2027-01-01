@@ -4399,6 +4399,15 @@ void main(){
  float dist=beach(p);
  float lip=smoothstep(.58,1.48,at.y+wind*.56+g.y*1.24);
  float foam=lip*smoothstep(.44,.83,flecks)*local;
+ // A shallow, moving tide line keeps the near shore readable after the
+ // broad vertex swell fades. It is screen-footprint limited, so the open
+ // sea and the mobile tier pay only for the scalar phase calculation.
+ float tide=.5+.5*sin(time*.72+dist*1.65+p.x*.11+p.y*.037+shoal*2.4);
+ float shoreline=1.-smoothstep(-2.6,7.2,dist);
+ float lapping=shoreline*(.24+.76*tide)*smoothstep(.09,2.4,f);
+ float tideLace=1.-smoothstep(.16,.72,abs(sin(dist*2.18+time*.94+shoal*3.1)));
+ float wetSheen=shoreline*tideLace*(.25+.75*tide)*smoothstep(.12,2.8,f);
+ foam+=lapping*(.16+.33*tideLace);
  if(f<2.6 && dist> -6. && dist<11.){
    float wash=dist+at.y*2.7+(wind-.5)*1.54+.46*sin(time*1.71+p.x*.37+p.y*.16);
    float width=min(.8,f);
@@ -4442,6 +4451,9 @@ void main(){
  c=mix(c,cyan,shelf*(.49+.43*body));
  c=mix(c,deep,.58*reefBand);
  c=mix(c,sand,shallows*(.46+.29*body+.23*caustic));
+ // Damp sand and foam catch a low, moving glint without adding a texture.
+ vec3 tideTint=mix(vec3(.018,.19,.22),vec3(.11,.47,.47),night);
+ c=mix(c,tideTint,wetSheen*(.08+.12*night));
 
  vec3 n=normalize(vec3(-g.x,1.,-g.y));
  vec3 ray=reflect(-view,n);
