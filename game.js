@@ -3926,18 +3926,30 @@ struct Armor {
   let n=normalize(a.n);
   let v=normalize(scene.eyeTime.xyz-a.world);
   let r=reflect(-v,n);
+  let night=clamp(scene.sunNight.w,0.,1.);
+  let keyDir=normalize(scene.sunNight.xyz);
   let rim=pow(max(0.,1.-abs(dot(n,v))),3.);
-  let key=max(0.,dot(n,normalize(vec3f(-.67,.72,-.34))));
+  let key=max(0.,dot(n,keyDir));
   let sky=smoothstep(-.35,.82,n.y);
-  let cool=max(0.,dot(n,scene.sunNight.xyz));
+  let cool=max(0.,dot(n,keyDir));
+  let keyColor=mix(vec3f(1.,.71,.46),vec3f(.36,.58,1.),night);
   var light=mix(vec3f(.26,.38,.6),vec3f(.53,.65,.82),sky);
-  light+=vec3f(1.,.71,.46)*key*.91+vec3f(.21,.74,1.)*cool;
+  light+=keyColor*key*(.84+.14*cool)+vec3f(.21,.74,1.)*cool*(.7+.3*night);
   let satin=smoothstep(.15,.7,a.pigment.b);
-  var c=a.pigment*light*(1.-scene.sunNight.w*.17);
+  var c=a.pigment*light*(1.-night*.17);
+  let detail=scene.weather.y;
+  let cell=fract(a.world*vec3f(1.83,2.37,1.61));
+  let seam=min(min(min(cell.x,1.-cell.x),min(cell.y,1.-cell.y)),min(cell.z,1.-cell.z));
+  let panelLine=1.-smoothstep(.014,.052,seam);
+  let brush=.972+.028*sin(dot(a.world,vec3f(6.1,7.7,5.3)));
+  c*=brush*(1.-panelLine*detail*(.2+.16*(1.-satin)));
   let strip=pow(max(dot(r,normalize(vec3f(-.25,.83,-.42))),0.),26.);
   c+=vec3f(.7,.82,1.)*(.44*strip+.19*pow(max(r.y,0.),8.))*(1.-satin*.53);
   c+=vec3f(.041,.21,.31)*pow(max(0.,1.-abs(r.y)),13.)*(1.-satin);
   c+=rim*vec3f(.22,.61,.89)*(.17+cool);
+  let wet=scene.weather.x;
+  let wetSpec=pow(max(dot(r,keyDir),0.),mix(18.,42.,satin));
+  c+=mix(vec3f(.16,.28,.46),vec3f(.55,.72,1.),night)*wetSpec*wet*(.08+.14*(1.-satin));
   c+=a.pigment*a.glow*(.91+.1*sin(scene.eyeTime.w*6.)+.38*scene.pilotPower.w);
   return packLight(c)*.75; // Premultiplied armor coverage tag.
 }
