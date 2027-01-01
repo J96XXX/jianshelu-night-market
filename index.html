@@ -407,7 +407,7 @@ body.fishing #toast{display:none}
 #airWalk button{background:#175467;padding:8px;border-radius:6px}
 #airBoard{top:65%;background:#0e5162e8;z-index:2}
 .airWalk #airBoard{top:auto;bottom:15%}
-body.interacting #airBoard,body.watching #airBoard,#overlay:not([hidden])~#airBoard,#wheel:not([hidden])~#airBoard{display:none}
+body.interacting #airBoard,body.watching #airBoard,body:has(#overlay:not([hidden]),#wheel:not([hidden])) :is(#airBoard,#airIncoming){display:none}
 #airHud #airAim{display:none}
 #airSight{position:absolute;width:23px;height:23px;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 1.5px,transparent 2px);border:1px solid #afffff;border-radius:50%;box-shadow:0 0 4px #006076,inset 0 0 4px #006076}
 #airHit{position:absolute;top:30px;left:50%;transform:translateX(-50%);color:#ffce84;white-space:nowrap}
@@ -425,6 +425,23 @@ body.interacting #airBoard,body.watching #airBoard,#overlay:not([hidden])~#airBo
  #airHeight{top:23%}
  .airWalk #airBoard{bottom:var(--tb)}
 }
+#airHangar{position:fixed;inset:0;background:#031226c9;display:grid;place-items:center;z-index:18;color:#ebfdff;overflow:auto;overscroll-behavior:contain}
+#airHangar section{width:min(430px,93vw);padding:clamp(14px,4vw,26px);border-radius:15px;border:1px solid #5c9fae;background:linear-gradient(155deg,#123c50,#081e32 72%)}
+#airHangar header{display:flex;align-items:center;justify-content:space-between;color:#8ddce2;letter-spacing:.16em}
+#airHangar h2{margin:0 0 14px;font-size:21px;letter-spacing:.1em}
+#airHangar button,#airIncoming{border:1px solid #5694a1;border-radius:8px;background:#0d2f42;color:inherit;font-weight:600;min-height:44px;padding:8px 12px;touch-action:manipulation}
+#airHangar p{font-size:13px;color:#bbd7de;margin:13px 0}
+#airHangar #airDispatch{color:#ffdb9a}
+.airSlots{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:8px}
+.airSlots svg{width:100%;height:clamp(42px,12vh,80px);display:block}
+#airHangar [aria-pressed=true]{border-color:#94f4fa;background:linear-gradient(30deg,#184559,#206c77);box-shadow:inset 0 -3px #7ce9ef}
+#airHangar button:disabled{opacity:.48}
+#airHangar #airCall{background:#96f2ee;color:#09273c;width:100%}
+#airIncoming{z-index:4;position:fixed;left:50%;transform:translateX(-50%);top:47%;color:#ffdb9a}
+#airHud #airButtons #airLower,#airHud #airButtons #airRise{font-size:12px;white-space:normal;line-height:1.12}
+@media(max-height:430px){#airHangar section{padding:12px 18px}#airHangar h2{margin:-32px 0 14px;text-align:center;font-size:16px}#airHangar p{margin:7px 0}}
+
+@media(max-width:440px){#airWalk{padding:4px;gap:3px;font-size:11px;letter-spacing:0}#airWalk button{padding:5px;min-width:44px}}
 
 </style>
 </head>
@@ -441,16 +458,35 @@ body.interacting #airBoard,body.watching #airBoard,#overlay:not([hidden])~#airBo
  <div class="airRead" id="airHeight"><strong id="airAlt"></strong>ALT · M</div>
  <div id="airSite"></div>
  <div id="airHelp"><b>W / S</b> 推进制动　<b>A D</b> 转向　<b>空格 / C</b> 升降　<b>Shift</b> 加力　<b>V</b> 视角　<b>H</b> 隐藏仪表<br>
- <b>E</b> 就地降落 / 复飞　<b>R</b> 换目标　<b>Q</b> 领航 / 手动　<b>左键 / J</b> 脉冲炮　<b>F</b> 俯瞄</div>
+ <b>E</b> 降落 / 涉水 / 复飞　<b>R</b> 换目标　<b>Q</b> 领航 / 手动　<b>左键 / J</b> 脉冲炮　<b>F</b> 俯瞄</div>
  <div id="airSight" hidden><span id="airHit"></span></div>
  <div id="airButtons"><button data-key="KeyE" id="airLand">降落</button><button data-key="Fire" id="airFire">开火</button>
- <button data-key="KeyQ" id="airGuide">领航</button><button data-key="Space">上升</button>
- <button data-key="ShiftLeft" id="airBoost">加力</button><button data-key="KeyC">下降</button></div>
+ <button data-key="KeyQ" id="airGuide">领航</button><button id="airRise" data-key="Space">上升</button>
+ <button data-key="ShiftLeft" id="airBoost">加力</button><button id="airLower" data-key="KeyC">下降</button></div>
  <button id="airAim" data-key="KeyF">俯瞄</button>
 </div>
-<div id="airWalk" hidden><b id="airWalkLabel"></b><button data-key="KeyV">视角</button><button data-key="KeyM">暂停</button></div>
-<button id="airBoard" hidden data-key="KeyI">登机起飞</button>
+<div id="airWalk" hidden><b id="airWalkLabel"></b><button data-key="KeyI">召唤</button><button data-key="KeyV">视角</button><button data-key="KeyM">暂停</button></div>
+<button id="airBoard" hidden data-key="KeyF">上机</button>
 <div id="airPause" hidden><b>海隼 07 · 暂停</b><button id="airContinue">继续</button><button id="airExit">中止航程，返回原处</button></div>
+<div id="airHangar" hidden role="dialog" aria-modal="true" aria-labelledby="airTitle">
+ <section>
+  <header><small>丰城港　/　机库 01</small><button id="airClose" aria-label="取消召唤">关闭</button></header>
+  <h2 id="airTitle">选择机甲</h2>
+  <div class="airSlots">
+   <button id="airUnit07" aria-pressed="true"><svg viewBox="0 0 160 80" aria-hidden="true">
+    <path fill="#86c4cd" d="M4 9 64 27 57 44 9 21ZM156 9 96 27 103 44 151 21Z"/>
+    <path fill="#ffe1a4" d="M2 7 16 11 18 25 7 21ZM158 7 144 11 142 25 153 21Z"/>
+    <path fill="#d8f7ff" d="M42 34 69 26 75 9 85 9 91 26 118 34 102 61 91 48 93 74 81 62 79 62 67 74 69 48 58 61Z"/>
+    <path fill="#11465f" d="M63 32 97 32 80 52ZM71 17 89 17 86 23 74 23Z"/>
+    <path fill="#ffad48" d="M74 32H86L80 49Z"/></svg>海隼 07</button>
+   <button disabled>02<br>未解锁</button><button disabled>03<br>未解锁</button>
+  </div>
+  <p>低空巡航　·　双浮筒涉水　·　双臂脉冲炮</p>
+  <p id="airDispatch" role="status">抵达后靠近，按 F 或点「上机」</p>
+  <button id="airCall">召回海隼 07 <small class="keyOnly">　Enter</small></button>
+ </section>
+</div>
+<button id="airIncoming" hidden data-key="KeyX">海隼进场中 · 取消</button>
 
 <div id="hud">
 <header><div id="seal">丰<br>城</div><div><strong id="locationName">建设路夜市</strong><small id="clock">JIANSHE LU</small></div></header>
@@ -493,7 +529,7 @@ body.interacting #airBoard,body.watching #airBoard,#overlay:not([hidden])~#airBo
 <div id="overlay" hidden role="dialog" aria-label="夜市漫游菜单">
 <div id="panel">
 <section><div id="welcome"><h1>建设路夜市</h1><button id="resume">继续漫游<span class="keyOnly">　M</span></button></div>
-<button id="flightTrip">海隼 07　机甲起飞 <small>全图自由飞　<span class="keyOnly">I</span></small></button>
+<button id="flightTrip">机库　召唤机甲 <small>海隼 07　<span class="keyOnly">I</span></small></button>
 <details id="festival"><summary><svg width="27" height="34" viewBox="0 0 32 40" aria-hidden="true">
 <defs><radialGradient id="ember"><stop stop-color="#ffca65"/><stop offset="1" stop-color="#db482d"/></radialGradient></defs>
 <path d="M16 0v40m-4-9h8M10 6h12M10 29h12" stroke="#ffd584" stroke-width="2"/>
@@ -527,6 +563,9 @@ body.interacting #airBoard,body.watching #airBoard,#overlay:not([hidden])~#airBo
 <div class="row">切换视角 · 回正视角 · 隐藏界面<b>V · Z · H</b></div>
 <div class="row">人物近景 · 跳舞<b>C · J</b></div>
 <div class="row">丰城港新车 · 青色车标<b>入口跑车 · 北仓越野 · 岸边观光</b></div>
+<div class="row">召唤机甲 · 确认 · 靠近上机<b>I · Enter · F</b></div>
+<div class="row">机甲升降 · 落地或涉水 · 起飞<b>空格 / C · E · 空格</b></div>
+<div class="row">机甲俯瞄 · 脉冲炮 · 中止航程<b>F · 左键 / J · X</b></div>
 <div class="row">借骑路人电动车 / 上下车<b>F</b></div>
 <div class="row">取出或收起滑板（滑板可开火）<b>K</b></div>
 <div class="row">互动 / 入座 / 起身 · 出店<b>E · F（兼容 X）</b></div>
