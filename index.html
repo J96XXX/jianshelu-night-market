@@ -764,5 +764,126 @@ body.interacting #airBoard,body.watching #airBoard,body:has(#overlay:not([hidden
 <!-- MakeHuman CC0 hm08, shape targets, eyes, skin, hair and brows https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html -->
 <!-- CC0/MIT assets: Quaternius Universal Animation Library Standard https://quaternius.com/packs/universalanimationlibrary.html, Poly Haven Modern Evening Street https://polyhaven.com/a/modern_evening_street, Kenney Blaster Kit https://kenney.nl/assets/blaster-kit, Kenney Car Kit https://kenney.nl/assets/car-kit, and Mugen87/yuka (MIT) https://github.com/Mugen87/yuka -->
 <div id="sleepShade" hidden></div>
-<script src="loader.js"></script>
+<style>
+#recovery{position:fixed;inset:0;z-index:2147483647;background:#080f1ee8;display:grid;place-items:center;padding:16px;overflow:auto;touch-action:pan-y}
+#recovery section{max-width:23rem;background:#142839;border:1px solid #446070;border-radius:18px;padding:18px 22px;line-height:1.65}
+#recovery strong{font-size:19px;color:#ffe0a0}
+#recovery p{margin:.6em 0 1em}
+#recovery button{background:#284759;border-radius:10px;min-height:44px;padding:9px 15px;margin:3px 6px 3px 0;touch-action:manipulation}
+#recovery #retryLite{background:#9de3d6;color:#08272a;font-weight:bold}
+#load #loading{max-width:min(90vw,26em);line-height:1.5;letter-spacing:1px}
+</style>
+<div id="recovery" role="alertdialog" aria-modal="true" aria-labelledby="faultTitle" aria-describedby="faultDetail" hidden>
+ <section><strong id="faultTitle"></strong><p id="faultDetail"></p>
+ <button type="button" id="retryLite">降级重试</button><button type="button" id="retryPage">刷新页面</button></section>
+</div>
+<script>
+(function(){
+  // Also runs in the standalone page, before either application script.
+  const el=id=>document.getElementById(id), panel=el('recovery'), nav=navigator
+  const ios=/iP(hone|ad|od)/i.test(nav.userAgent)||(nav.platform==='MacIntel'&&nav.maxTouchPoints>1)
+  const url=new URL(location.href), forced=url.searchParams.get('fcLite')==='1'
+  const boot=window.fengBoot={ios,forced,low:ios||forced,stage:'启动脚本',lost:false,stopped:false,ready:false}
+  const lite=el('retryLite'),reload=el('retryPage')
+  let pending,watch
+  function navigate(safe){
+    clearTimeout(pending)
+    if(!safe&&!forced){location.reload();return}
+    const dest=new URL(location.href)
+    if(safe){
+      dest.searchParams.set('fcLite','1')
+      if(el('skyStartChoice').checked)dest.searchParams.set('fcPlaza','1')
+      else dest.searchParams.delete('fcPlaza')
+    }else{dest.searchParams.delete('fcLite');dest.searchParams.delete('fcPlaza')}
+    if(dest.href===location.href)location.reload()
+    else location.replace(dest.href)
+  }
+  if(forced&&url.searchParams.get('fcPlaza')==='1')el('skyStartChoice').checked=true
+  lite.onclick=()=>navigate(true)
+  reload.onclick=()=>navigate(false)
+  function show(title,detail,hold){
+    el('faultTitle').textContent=title
+    el('faultDetail').textContent=detail
+    lite.hidden=reload.hidden=!!hold
+    panel.hidden=false
+    if(document.pointerLockElement)document.exitPointerLock?.()
+    if(!hold)lite.focus()
+  }
+  boot.fail=(kind,err,auto=false)=>{
+    if(boot.stopped)return
+    clearTimeout(watch)
+    boot.stopped=true
+    console.error('[丰城]',boot.stage,err)
+    const reasons={
+      loader:'启动脚本未下载完成，请检查网络后刷新。',
+      network:'街区资源下载失败，请检查网络后刷新。',
+      script:'游戏脚本未能载入，请刷新页面。若仍失败，请更新系统后重试。',
+      data:'街区数据不完整或无法解压，请检查网络后刷新。',
+      image:'设备未能解码街景图片，请关闭其他页面后降级重试。',
+      graphics:'图形初始化或绘制失败，请关闭其他页面，再降级重试。',
+      unavailable:"设备暂时无法创建三维画面，请关闭其他占用图形的页面，再点降级重试。",
+      memory:'可用内存不足，请关闭其他页面后降级重试。',
+      timeout:'载入时间过长，请检查网络、关闭其他页面后重试。',
+      limit:'服务器暂时限制请求（429）。已停止加载，请稍后再打开链接。'
+    }
+    const retry=auto&&!forced&&kind!=='limit'&&!boot.ready
+    const why=reasons[kind]||('在“'+boot.stage+'”时发生错误，请刷新或降级重试。')
+    show(boot.ready?'游戏已暂停':'加载未完成',why+(retry?' 正在自动降级重试…':''),kind==='limit')
+    if(retry)pending=setTimeout(()=>navigate(true),1400)
+  }
+  boot.progress=(name,detail)=>{
+    if(boot.stopped)return
+    boot.stage=name
+    if(detail)el('loading').textContent=detail
+    clearTimeout(watch)
+    if(!boot.lost&&!boot.ready)watch=setTimeout(()=>boot.fail('timeout',name),120000)
+  }
+  boot.frame=()=>{
+    if(boot.stopped||boot.lost)return
+    clearTimeout(watch)
+    boot.ready=true
+    el('load').hidden=true
+    panel.hidden=true
+  }
+  boot.listen=(canvas,renderer)=>{
+    canvas.addEventListener('webglcontextlost',event=>{
+      event.preventDefault()
+      if(boot.stopped||boot.lost)return
+      clearTimeout(watch)
+      boot.lost=true
+      show('画面已暂停','设备中断了图形渲染。正在尝试恢复，若未恢复，请关闭其他页面并点「降级重试」。')
+      boot.pause?.()
+    })
+    canvas.addEventListener('webglcontextrestored',()=>{
+      if(!boot.lost||boot.stopped)return
+      try{
+        renderer.restoreLite?.()
+        if(renderer.getContext().isContextLost())return
+        boot.lost=false
+        panel.hidden=true
+        if(!boot.ready)boot.progress(boot.stage)
+        boot.resume?.()
+      }catch(error){boot.fail('graphics',error)}
+    })
+  }
+  addEventListener('error',event=>{
+    if(boot.ready||boot.stopped||boot.lost)return
+    if(event.target?.id==='fcLoader')boot.fail('loader',event)
+    else if(event.target===window)boot.fail('script',event.error||event.message)
+  },true)
+  for(const key of ['keydown','keyup'])addEventListener(key,event=>{
+    if(!panel.hidden)event.stopImmediatePropagation()
+  },true)
+  boot.progress('启动脚本')
+  // Safari 14/15 lacks these ES2022 helpers used in the original game.
+  for(const proto of [Array.prototype,String.prototype]){
+    if(!proto.at)Object.defineProperty(proto,'at',{configurable:true,writable:true,value:function(i){
+      i=Math.trunc(Number(i)||0)
+      return this[i<0?this.length+i:i]
+    }})
+  }
+  if(!Object.hasOwn)Object.hasOwn=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key)
+})()
+</script>
+<script id="fcLoader" src="loader.js?ios=1"></script>
 </body></html>
